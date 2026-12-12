@@ -10,7 +10,7 @@
   <strong>An operating system that only answers to Canada.</strong><br>
   <a href="https://cannux.ca/">cannux.ca</a> ·
   <a href="https://cannux.ca/fr/">Français</a> ·
-  <a href="https://github.com/cannux/cannux/discussions/1">Vote on the foundation</a> ·
+  <a href="decisions/0001-foundation-debian.md">Based on Debian</a> ·
   <a href="mailto:cannux@torvos.ca">Contact</a>
 </p>
 
@@ -20,7 +20,7 @@ Cannux is an effort to build a sovereign Canadian Linux distribution: an operati
 
 The goal is not to reinvent everything from scratch, but to create a trusted, community-driven platform that Canadians can understand, audit, contribute to, and ultimately rely on.
 
-> **Status: early days.** There is nothing to download yet. The project is gathering interest and choosing its upstream foundation. [Have your say in the poll.](https://github.com/cannux/cannux/discussions/1)
+> **Status: early days.** There is nothing to download yet. The community has chosen **Debian** as the foundation, and the project is now setting up the infrastructure to mirror, review and rebuild it in Canada. [Read the decision.](decisions/0001-foundation-debian.md)
 
 ## Why
 
@@ -32,15 +32,15 @@ This is not about isolation. It is about resilience, transparency, and ensuring 
 
 ## The plan
 
-1. **Select a foundation.** Choose a mature Linux distribution as the upstream base, for stability, proven security practices, and a large software ecosystem. This is where we are now: [vote in the poll](https://github.com/cannux/cannux/discussions/1).
-2. **Conduct a comprehensive review.** Systematically audit the code, dependencies, infrastructure, and build processes, to understand exactly what is included, where it comes from, and what risks exist.
+1. **Select a foundation.** ✅ Done. Cannux is based on **Debian**, starting with Debian 13 "trixie". Debian was the community's choice in the poll, and it is governed by its volunteers rather than a single company, has a strong record on security and reproducible builds, and has one of the largest software ecosystems in Linux. Cannux is a Debian derivative: all of Debian's source is mirrored and rebuilt in Canada, and changed only where a review finds a problem. [Read the full decision.](decisions/0001-foundation-debian.md)
+2. **Conduct a comprehensive review.** This is where we are heading next. Systematically audit the code, dependencies, infrastructure, and build processes, to understand exactly what is included, where it comes from, and what risks exist.
 3. **Build and verify.** Add the features, tools, and services needed for a complete operating system. Every change is reviewed, tested, and verified to the same auditing standard, so that trust is built in from day one.
 
 ## How to help
 
 Cannux starts with a community.
 
-- **Express your interest.** The most important step right now. Star the repo and join the [discussion](https://github.com/cannux/cannux/discussions/1). Developers, designers, security researchers, policy experts, writers, and system administrators are all welcome, as is anyone who believes Canada should have greater digital sovereignty.
+- **Express your interest.** The most important step right now. Star the repo and join the [discussions](https://github.com/cannux/cannux/discussions). Developers, designers, security researchers, policy experts, writers, and system administrators are all welcome, as is anyone who believes Canada should have greater digital sovereignty.
 - **Contribute.** As the project grows it will need help with development, security auditing, documentation, testing, infrastructure, design, translation, and community building.
 - **Sponsor.** Once the project has momentum, sponsorship will help cover hosting, code audits, development infrastructure, and legal costs.
 
@@ -60,6 +60,7 @@ Yes, a sovereignty project hosted on GitHub. It is a practical compromise: GitHu
 
 | Path | Contents |
 | --- | --- |
+| `decisions/` | [Decision records](decisions/README.md): what the project decided, when and why |
 | `docs/` | Source for [cannux.ca](https://cannux.ca/) (English) |
 | `docs/fr/` | French version of the site |
 | `docs/images/` | Tuque logo and site icons |

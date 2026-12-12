@@ -1,0 +1,37 @@
+# Decision records
+
+*[Français plus bas](#registres-de-décision)*
+
+Important project decisions are recorded here, after public discussion, so that anyone can see what was decided, when and why.
+
+| # | Decision | Status | Date |
+| --- | --- | --- | --- |
+| [0001](0001-foundation-debian.md) | Debian as the foundation for Cannux | Accepted | 2026-12-11 |
+
+## Adding a decision
+
+1. Start a discussion in [Discussions](https://github.com/cannux/cannux/discussions) and give people time to respond.
+2. Copy the layout of an existing record into a new file named `NNNN-short-title.md`, using the next number.
+3. Fill in the context, the decision, the reasons, the alternatives considered and the consequences, in English and French.
+4. Open a pull request. The record is merged once maintainers agree, with its status set to **Accepted**.
+
+Records are not rewritten later. If a decision changes, a new record replaces it, and the old one is marked **Superseded by NNNN**.
+
+---
+
+# Registres de décision
+
+Les décisions importantes du projet sont consignées ici, après une discussion publique, afin que chacun puisse voir ce qui a été décidé, quand et pourquoi.
+
+| N° | Décision | Statut | Date |
+| --- | --- | --- | --- |
+| [0001](0001-foundation-debian.md#0001-debian-comme-fondation-de-cannux) | Debian comme fondation de Cannux | Acceptée | 2026-12-11 |
+
+## Ajouter une décision
+
+1. Lancez une discussion dans les [Discussions](https://github.com/cannux/cannux/discussions) et laissez aux gens le temps de répondre.
+2. Copiez la structure d'un registre existant dans un nouveau fichier nommé `NNNN-titre-court.md`, en utilisant le numéro suivant.
+3. Remplissez le contexte, la décision, les raisons, les options envisagées et les conséquences, en français et en anglais.
+4. Ouvrez une demande de tirage. Le registre est fusionné lorsque les responsables sont d'accord, avec le statut **Acceptée**.
+
+Les registres ne sont pas réécrits par la suite. Si une décision change, un nouveau registre la remplace, et l'ancien est marqué **Remplacée par NNNN**.

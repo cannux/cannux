@@ -98,13 +98,14 @@
                 <p class="section-intro">Building a modern operating system from scratch would be a massive undertaking. Fortunately, open source software gives us a better path.</p>
                 <ol class="pillars">
                     <li class="pillar">
-                        <h3>Select a foundation</h3>
-                        <p>The first step is choosing a mature Linux distribution to serve as the project's foundation. A strong upstream distribution gives us a stable base, proven security practices, and access to a large ecosystem of software.</p>
-                        <p><a class="btn primary" href="https://github.com/cannux/cannux/discussions/1">Vote in the poll to select a foundation</a></p>
+                        <h3>Select a foundation: Debian</h3>
+                        <p>The first step was choosing a mature Linux distribution to serve as the project's foundation. The community chose <strong>Debian</strong>, and Cannux is based on Debian 13 &ldquo;trixie&rdquo;.</p>
+                        <p>Debian is governed by its volunteers under a written constitution, not by a single company. It has a strong record on security and reproducible builds, a stable release cycle, and one of the largest software ecosystems in Linux. Cannux will mirror all of Debian's source in Canada, rebuild it, and change it only where a review finds a problem.</p>
+                        <p><a class="btn primary" href="https://github.com/cannux/cannux/blob/main/decisions/0001-foundation-debian.md">Read the decision</a></p>
                     </li>
                     <li class="pillar">
                         <h3>Conduct a comprehensive review</h3>
-                        <p>Once a foundation has been selected, the next step is a systematic audit of the code, dependencies, infrastructure, and build processes. The goal is to understand exactly what is included, where it comes from, and what risks or concerns may exist.</p>
+                        <p>With Debian as the foundation, the next step is a systematic audit of the code, dependencies, infrastructure, and build processes. The goal is to understand exactly what is included, where it comes from, and what risks or concerns may exist.</p>
                     </li>
                     <li class="pillar">
                         <h3>Build and verify</h3>
