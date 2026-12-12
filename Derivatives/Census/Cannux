@@ -1,0 +1,9 @@
+Status: active (2026-12-12)
+Homepage: https://cannux.ca/
+Based on: Debian 13 "trixie"
+Architectures: amd64
+Distribution type: installable live image
+Debian derivative model: uses Debian binary packages, modifies some of them and adds new source/binary packages for Canadian interests
+Debian derivatives census maintainer: Cannux maintainers <cannux@torvos.ca>
+Debian derivatives census page: Derivatives/Census/Cannux
+Last updated: 2026-12-12
