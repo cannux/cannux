@@ -63,11 +63,13 @@ Yes, a sovereignty project hosted on GitHub. It is a practical compromise: GitHu
 | `decisions/` | [Decision records](decisions/README.md): what the project decided, when and why |
 | `docs/` | Source for [cannux.ca](https://cannux.ca/) (English) |
 | `docs/fr/` | French version of the site |
-| `docs/images/` | Tuque logo and site icons |
+| `docs/images/` | Copies of Tuque and the site icons, used by the website. The originals live in [`cannux-artwork`](https://github.com/cannux/cannux-artwork). |
 
 ## License
 
 Cannux is licensed under the [GNU General Public License v3.0](LICENSE).
+
+The artwork in `docs/images/` (Tuque and the site icons) is licensed under [CC BY-SA 4.0](https://github.com/cannux/cannux-artwork/blob/main/LICENCE) instead, as set out in [`cannux-artwork`](https://github.com/cannux/cannux-artwork). Tuque is based on Tux by Larry Ewing.
 
 ---
 
