@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Audit status — Cannux</title>
+    <meta name="description" content="How much of Cannux has been reviewed: live figures from the public, signed Cannux audit ledger.">
+    <meta name="theme-color" content="#F8F9F9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14171A" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <link rel="canonical" href="https://cannux.ca/audit/">
+    <link rel="alternate" hreflang="en" href="https://cannux.ca/audit/">
+    <link rel="alternate" hreflang="fr" href="https://cannux.ca/fr/audit/">
+    <link rel="alternate" hreflang="x-default" href="https://cannux.ca/audit/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_CA">
+    <meta property="og:locale:alternate" content="fr_CA">
+    <meta property="og:title" content="Cannux audit status">
+    <meta property="og:description" content="Live figures from the public, signed Cannux audit ledger.">
+    <meta property="og:url" content="https://cannux.ca/audit/">
+    <meta property="og:image" content="https://cannux.ca/images/cannux-social-preview.png">
+
+    <link rel="stylesheet" href="/css/site.css">
+    <script src="/js/audit.js" defer></script>
+</head>
+
+<body>
+    <a class="skip" href="#top">Skip to content</a>
+    <div class="plaid" aria-hidden="true"></div>
+
+    <header class="top">
+        <div class="wrap topbar">
+            <a class="wordmark" href="/">
+                <img src="/images/favicon.svg" alt="" width="36" height="36">
+                <span>cannux<span class="tld">.ca</span></span>
+            </a>
+            <div class="menu">
+                <nav aria-label="Language">
+                    <a class="lang" href="/fr/audit/" lang="fr" hreflang="fr">Français</a>
+                </nav>
+                <nav aria-label="Contact">
+                    <a class="contact" href="mailto:cannux@torvos.ca">Contact Us</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <div class="wrap page-head">
+            <p class="eyebrow"><a href="/#what">The plan</a> · Step 2: review</p>
+            <h1>Audit status</h1>
+            <p class="lede">Every Cannux code review is recorded in a public ledger and signed by the person who did it. This page counts only reviews whose signatures check out, using the same tool and rules as the ledger's own checks.</p>
+        </div>
+
+        <section class="band" aria-labelledby="now">
+            <div class="wrap">
+                <h2 id="now">Where the audit stands</h2>
+                <div id="audit-data" class="audit-data" aria-live="polite">
+                    <noscript><p class="audit-empty">This page needs JavaScript to show the figures. The raw data is at <a href="/audit/status.json">/audit/status.json</a>.</p></noscript>
+                </div>
+            </div>
+        </section>
+
+        <section class="band" aria-labelledby="tiers">
+            <div class="wrap split">
+                <h2 id="tiers">What gets reviewed first</h2>
+                <div class="prose">
+                    <p class="intro">Debian is far too large to review all at once, so the audit is ordered by risk.</p>
+                    <ul class="tier-list">
+                        <li><strong>Tier 0, trust root:</strong> the compiler toolchain, core libraries, package manager, kernel and bootloader. If these are compromised, nothing else can be trusted.</li>
+                        <li><strong>Tier 1, control points:</strong> software that decides who your computer trusts and who can reach it, such as SSH, TLS, sudo, certificates, time and DNS.</li>
+                        <li><strong>Tier 2, base system:</strong> everything in a minimal install.</li>
+                        <li><strong>Tier 3, desktop:</strong> the default desktop and applications.</li>
+                        <li><strong>Tier 4:</strong> everything else.</li>
+                    </ul>
+                    <p>Reviewed files are counted by their exact content. If a file changes in a new version, it must be reviewed again before it counts.</p>
+                    <p>Percentages of each package will appear once the Canadian source mirror is online. Until then, this page counts reviewed files.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band tint" aria-labelledby="check">
+            <div class="wrap split">
+                <h2 id="check">Check it yourself</h2>
+                <div class="prose">
+                    <p class="intro">You don't have to trust this page.</p>
+                    <p>Every entry is in the <a href="https://github.com/cannux/cannux-audit">public audit ledger</a>, in the format set out in its <a href="https://github.com/cannux/cannux-audit/blob/main/SPEC.md">specification</a>. Each one can be checked with standard tools alone (<code>sha256sum</code> and <code>ssh-keygen</code>), or all at once with <a href="https://github.com/cannux/cannux-ledger">cannux-ledger</a>:</p>
+                    <pre class="mono audit-cmd">cannux-ledger verify --ledger cannux-audit</pre>
+                    <p>Want to help? Read the <a href="https://github.com/cannux/cannux-audit/blob/main/REVIEWER-GUIDE.md">reviewer guide</a> and say hello in the <a href="https://github.com/cannux/cannux/discussions">Audit discussions</a>.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="plaid" aria-hidden="true"></div>
+        <div class="wrap row">
+            <div class="links">
+                <a href="https://github.com/cannux/cannux/">GitHub — cannux</a>
+            </div>
+            <p class="note">Community-run, not affiliated with the Government of Canada. Built in the open.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

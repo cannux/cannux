@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>État de l'audit — Cannux</title>
+    <meta name="description" content="Quelle part de Cannux a été examinée : des données à jour tirées du registre d'audit public et signé de Cannux.">
+    <meta name="theme-color" content="#F8F9F9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14171A" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <link rel="canonical" href="https://cannux.ca/fr/audit/">
+    <link rel="alternate" hreflang="en" href="https://cannux.ca/audit/">
+    <link rel="alternate" hreflang="fr" href="https://cannux.ca/fr/audit/">
+    <link rel="alternate" hreflang="x-default" href="https://cannux.ca/audit/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_CA">
+    <meta property="og:locale:alternate" content="en_CA">
+    <meta property="og:title" content="État de l'audit de Cannux">
+    <meta property="og:description" content="Des données à jour tirées du registre d'audit public et signé de Cannux.">
+    <meta property="og:url" content="https://cannux.ca/fr/audit/">
+    <meta property="og:image" content="https://cannux.ca/images/cannux-social-preview.png">
+
+    <link rel="stylesheet" href="/css/site.css">
+    <script src="/js/audit.js" defer></script>
+</head>
+
+<body>
+    <a class="skip" href="#top">Passer au contenu</a>
+    <div class="plaid" aria-hidden="true"></div>
+
+    <header class="top">
+        <div class="wrap topbar">
+            <a class="wordmark" href="/fr/">
+                <img src="/images/favicon.svg" alt="" width="36" height="36">
+                <span>cannux<span class="tld">.ca</span></span>
+            </a>
+            <div class="menu">
+                <nav aria-label="Langue">
+                    <a class="lang" href="/audit/" lang="en" hreflang="en">English</a>
+                </nav>
+                <nav aria-label="Contact">
+                    <a class="contact" href="mailto:cannux@torvos.ca">Contactez-nous</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <div class="wrap page-head">
+            <p class="eyebrow"><a href="/fr/#what">Le plan</a> · Étape 2 : l'examen</p>
+            <h1>État de l'audit</h1>
+            <p class="lede">Chaque examen de code de Cannux est consigné dans un registre public et signé par la personne qui l'a fait. Cette page ne compte que les examens dont la signature est valide, en utilisant le même outil et les mêmes règles que les vérifications du registre lui-même.</p>
+        </div>
+
+        <section class="band" aria-labelledby="now">
+            <div class="wrap">
+                <h2 id="now">Où en est l'audit</h2>
+                <div id="audit-data" class="audit-data" aria-live="polite">
+                    <noscript><p class="audit-empty">Cette page a besoin de JavaScript pour afficher les données. Les données brutes se trouvent à <a href="/audit/status.json">/audit/status.json</a>.</p></noscript>
+                </div>
+            </div>
+        </section>
+
+        <section class="band" aria-labelledby="tiers">
+            <div class="wrap split">
+                <h2 id="tiers">Ce qui est examiné en premier</h2>
+                <div class="prose">
+                    <p class="intro">Debian est beaucoup trop vaste pour être examiné d'un seul coup : l'audit est donc ordonné selon le risque.</p>
+                    <ul class="tier-list">
+                        <li><strong>Niveau 0, base de confiance :</strong> la chaîne de compilation, les bibliothèques de base, le gestionnaire de paquets, le noyau et le chargeur d'amorçage. Si ces éléments sont compromis, plus rien ne peut être digne de confiance.</li>
+                        <li><strong>Niveau 1, points de contrôle :</strong> les logiciels qui décident à qui votre ordinateur fait confiance et qui peut l'atteindre, comme SSH, TLS, sudo, les certificats, l'heure et le DNS.</li>
+                        <li><strong>Niveau 2, système de base :</strong> tout ce que comprend une installation minimale.</li>
+                        <li><strong>Niveau 3, bureau :</strong> le bureau et les applications par défaut.</li>
+                        <li><strong>Niveau 4 :</strong> tout le reste.</li>
+                    </ul>
+                    <p>Les fichiers examinés sont comptés selon leur contenu exact. Si un fichier change dans une nouvelle version, il doit être examiné de nouveau avant d'être compté.</p>
+                    <p>Les pourcentages par paquet apparaîtront une fois le miroir canadien des sources en ligne. D'ici là, cette page compte les fichiers examinés.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band tint" aria-labelledby="check">
+            <div class="wrap split">
+                <h2 id="check">Vérifiez par vous-même</h2>
+                <div class="prose">
+                    <p class="intro">Vous n'avez pas à vous fier à cette page.</p>
+                    <p>Chaque entrée se trouve dans le <a href="https://github.com/cannux/cannux-audit">registre d'audit public</a>, selon le format défini dans sa <a href="https://github.com/cannux/cannux-audit/blob/main/SPEC.md#spécification-du-registre-daudit-de-cannux">spécification</a>. Chacune peut être vérifiée avec des outils standard seulement (<code>sha256sum</code> et <code>ssh-keygen</code>), ou toutes à la fois avec <a href="https://github.com/cannux/cannux-ledger">cannux-ledger</a> :</p>
+                    <pre class="mono audit-cmd">cannux-ledger verify --ledger cannux-audit</pre>
+                    <p>Vous voulez aider? Lisez le <a href="https://github.com/cannux/cannux-audit/blob/main/REVIEWER-GUIDE.md#guide-de-lexaminateur">guide de l'examinateur</a> et présentez-vous dans les <a href="https://github.com/cannux/cannux/discussions">discussions sur l'audit</a>.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="plaid" aria-hidden="true"></div>
+        <div class="wrap row">
+            <div class="links">
+                <a href="https://github.com/cannux/cannux/">GitHub — cannux</a>
+            </div>
+            <p class="note">Projet communautaire, non affilié au gouvernement du Canada. Développé de façon ouverte.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

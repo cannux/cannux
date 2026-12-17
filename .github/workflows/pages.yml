@@ -1,0 +1,77 @@
+# Builds and deploys cannux.ca with GitHub Pages.
+#
+# Before publishing, it builds docs/audit/status.json from the signed audit ledger, so
+# cannux.ca/audit/ always shows the current state. It runs on every push to main, once a day
+# (to pick up new reviews merged in cannux-audit), and on demand from the Actions tab.
+#
+# Requires: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * *"  # daily, 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # The cannux-ledger version used to check ledger entries, pinned like the one in cannux-audit.
+  # Keep the two the same, and update them deliberately.
+  LEDGER_TOOL_REF: d196f0d2999fe86a5b08b24db53169ff065d5935
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          path: site
+
+      - name: Check out the audit ledger
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: cannux/cannux-audit
+          path: audit
+
+      - name: Check out cannux-ledger
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: cannux/cannux-ledger
+          ref: ${{ env.LEDGER_TOOL_REF }}
+          path: tool
+
+      - name: Build the audit status
+        run: |
+          ssh -V
+          python3 site/scripts/build_audit_status.py --audit audit --tool tool \
+            --out site/docs/audit/status.json
+
+      - name: Check public URLs
+        run: python3 site/scripts/check_public_urls.py site
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
+        with:
+          path: site/docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1

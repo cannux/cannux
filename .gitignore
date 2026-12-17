@@ -1,1 +1,4 @@
 .DS_Store
+
+# Built by the Pages workflow from the audit ledger; never committed
+docs/audit/status.json

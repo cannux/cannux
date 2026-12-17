@@ -64,7 +64,9 @@ Yes, a sovereignty project hosted on GitHub. It is a practical compromise: GitHu
 | `docs/` | Source for [cannux.ca](https://cannux.ca/) (English) |
 | `docs/fr/` | French version of the site |
 | `docs/images/` | Copies of Tuque and the site icons, used by the website. The originals live in [`cannux-artwork`](https://github.com/cannux/cannux-artwork). |
-| `scripts/` | `check_public_urls.py`: verifies that public URLs use cannux.ca names (see below) |
+| `docs/audit/`, `docs/fr/audit/` | The [audit status page](https://cannux.ca/audit/), in English and French. Its figures come from `status.json`, which is built at deploy time and never committed |
+| `scripts/` | `check_public_urls.py`: verifies that public URLs use cannux.ca names (see below). `build_audit_status.py`: builds the audit page's data from the signed ledger |
+| `.github/workflows/pages.yml` | Builds and deploys cannux.ca: on every push to `main`, daily, and on demand |
 
 Public URLs use cannux.ca names. The website is served from `docs/` under the name in `docs/CNAME` (`cannux.ca`); its canonical, social sharing, and image URLs are cannux.ca names or relative paths served under it. Future apt archive, mirror, and download addresses must likewise be cannux.ca names (a subdomain is fine), never the default GitHub Pages domain or GitHub's raw-content domains. Links to the repository and discussions on github.com remain while the project is hosted there. Run `python3 scripts/check_public_urls.py` to check (the same check runs in CI).
 
