@@ -38,7 +38,7 @@ Cannux is a community project. It is not affiliated with or endorsed by the Gove
 
 ## Asking for permission
 
-To ask for permission, or to report misuse, email [cannux@torvos.ca](mailto:cannux@torvos.ca) or open a [discussion](https://github.com/cannux/cannux/discussions). Permission decisions follow [`GOVERNANCE.md`](https://github.com/cannux/.github/blob/main/GOVERNANCE.md).
+To ask for permission, or to report misuse, email [hello@cannux.ca](mailto:hello@cannux.ca) or open a [discussion](https://github.com/cannux/cannux/discussions). Permission decisions follow [`GOVERNANCE.md`](https://github.com/cannux/.github/blob/main/GOVERNANCE.md).
 
 ---
 
@@ -80,4 +80,4 @@ Cannux est un projet communautaire. Il n'est ni affilié au gouvernement du Cana
 
 ## Demander une autorisation
 
-Pour demander une autorisation, ou pour signaler un usage abusif, écrivez à [cannux@torvos.ca](mailto:cannux@torvos.ca) ou ouvrez une [discussion](https://github.com/cannux/cannux/discussions). Les décisions d'autorisation suivent le fichier [`GOVERNANCE.md`](https://github.com/cannux/.github/blob/main/GOVERNANCE.md#gouvernance-de-cannux).
+Pour demander une autorisation, ou pour signaler un usage abusif, écrivez à [hello@cannux.ca](mailto:hello@cannux.ca) ou ouvrez une [discussion](https://github.com/cannux/cannux/discussions). Les décisions d'autorisation suivent le fichier [`GOVERNANCE.md`](https://github.com/cannux/.github/blob/main/GOVERNANCE.md#gouvernance-de-cannux).

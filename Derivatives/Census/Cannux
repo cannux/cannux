@@ -5,6 +5,6 @@ Based on: Debian 13 "trixie"
 Architectures: amd64
 Distribution type: planned live and installable image (not yet released)
 Debian derivative model: Cannux rebuilds all Debian source packages from a reviewed mirror in Canada, adds a few of its own packages (keyring, base-files, artwork, defaults), and changes Debian packages only where a review finds a problem. It doesn't use Debian's binaries directly.
-Debian derivatives census maintainer: Cannux maintainers <cannux@torvos.ca>
+Debian derivatives census maintainer: Cannux maintainers <maintainers@cannux.ca>
 Debian derivatives census page: Derivatives/Census/Cannux
 Last updated: 2026-12-12

@@ -11,7 +11,7 @@
   <a href="https://cannux.ca/">cannux.ca</a> ·
   <a href="https://cannux.ca/fr/">Français</a> ·
   <a href="decisions/0001-foundation-debian.md">Based on Debian</a> ·
-  <a href="mailto:cannux@torvos.ca">Contact</a>
+  <a href="mailto:hello@cannux.ca">Contact</a>
 </p>
 
 ---
@@ -44,7 +44,7 @@ Cannux starts with a community.
 - **Contribute.** As the project grows it will need help with development, security auditing, documentation, testing, infrastructure, design, translation, and community building.
 - **Sponsor.** Once the project has momentum, sponsorship will help cover hosting, code audits, development infrastructure, and legal costs.
 
-Questions? Email [cannux@torvos.ca](mailto:cannux@torvos.ca).
+Questions? Email [hello@cannux.ca](mailto:hello@cannux.ca).
 
 ## The name and the mascot
 
