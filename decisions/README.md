@@ -7,6 +7,7 @@ Important project decisions are recorded here, after public discussion, so that 
 | # | Decision | Status | Date |
 | --- | --- | --- | --- |
 | [0001](0001-foundation-debian.md) | Debian as the foundation for Cannux | Accepted | 2026-12-11 |
+| [0003](0003-release-codenames.md) | Release codenames | Proposed | 2026-12-19 |
 
 ## Adding a decision
 
@@ -26,6 +27,7 @@ Les décisions importantes du projet sont consignées ici, après une discussion
 | N° | Décision | Statut | Date |
 | --- | --- | --- | --- |
 | [0001](0001-foundation-debian.md#0001-debian-comme-fondation-de-cannux) | Debian comme fondation de Cannux | Acceptée | 2026-12-11 |
+| [0003](0003-release-codenames.md#0003-noms-de-code-des-versions) | Noms de code des versions | Proposée | 2026-12-19 |
 
 ## Ajouter une décision
 
