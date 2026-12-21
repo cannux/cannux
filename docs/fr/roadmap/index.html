@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Feuille de route — Cannux</title>
+    <meta name="description" content="Où en est Cannux, ce qui est déjà construit et les étapes jusqu'à l'aperçu technique Cannux 0.1 (juniper).">
+    <meta name="theme-color" content="#F8F9F9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14171A" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <link rel="canonical" href="https://cannux.ca/fr/roadmap/">
+    <link rel="alternate" hreflang="en" href="https://cannux.ca/roadmap/">
+    <link rel="alternate" hreflang="fr" href="https://cannux.ca/fr/roadmap/">
+    <link rel="alternate" hreflang="x-default" href="https://cannux.ca/roadmap/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_CA">
+    <meta property="og:locale:alternate" content="en_CA">
+    <meta property="og:title" content="Feuille de route de Cannux">
+    <meta property="og:description" content="Ce qui est déjà construit et les étapes jusqu'à l'aperçu technique Cannux 0.1 (juniper).">
+    <meta property="og:url" content="https://cannux.ca/fr/roadmap/">
+    <meta property="og:image" content="https://cannux.ca/images/cannux-social-preview.png">
+
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+
+<body>
+    <a class="skip" href="#top">Passer au contenu</a>
+    <div class="plaid" aria-hidden="true"></div>
+
+    <header class="top">
+        <div class="wrap topbar">
+            <a class="wordmark" href="/fr/">
+                <img src="/images/favicon.svg" alt="" width="36" height="36">
+                <span>cannux<span class="tld">.ca</span></span>
+            </a>
+            <div class="menu">
+                <nav aria-label="Langue">
+                    <a class="lang" href="/roadmap/" lang="en" hreflang="en">English</a>
+                </nav>
+                <nav aria-label="Contact">
+                    <a class="contact" href="mailto:hello@cannux.ca">Contactez-nous</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <div class="wrap page-head">
+            <p class="eyebrow"><a href="/fr/#what">Le plan</a> · Feuille de route</p>
+            <h1>Feuille de route</h1>
+            <p class="lede">Où en est Cannux aujourd’hui, ce qui est déjà construit et ce qui vient ensuite en vue de la première version&nbsp;: l’aperçu technique Cannux 0.1 (juniper).</p>
+            <p class="status-line">En ce moment&nbsp;: aperçu technique Cannux 0.1 (juniper), en cours</p>
+        </div>
+
+        <section class="band" aria-labelledby="built">
+            <div class="wrap">
+                <h2 id="built">Ce qui est déjà construit</h2>
+                <p class="section-intro">Tout est public, et chaque changement est vérifié automatiquement.</p>
+                <div class="built">
+                    <article>
+                        <h3>Une fondation Debian</h3>
+                        <p>Cannux repose sur Debian 13 «&nbsp;trixie&nbsp;», le choix de la communauté. Le travail de Debian est utilisé tel quel, sauf si un examen y trouve un problème.</p>
+                        <p><a href="https://github.com/cannux/cannux/blob/main/decisions/0001-foundation-debian.md#0001-debian-comme-fondation-de-cannux">Décision 0001</a></p>
+                    </article>
+                    <article>
+                        <h3>Une identité Cannux</h3>
+                        <p>Les systèmes s’identifient comme Cannux 0.1 (juniper) et restent entièrement compatibles avec Debian. La source de Debian est importée de façon signée et vérifiée.</p>
+                        <p><a href="https://github.com/cannux/cannux-base-files">cannux-base-files</a></p>
+                    </article>
+                    <article>
+                        <h3>Des réglages canadiens</h3>
+                        <p>L’horloge est réglée sur l’heure officielle du Canada, et le DNS passe par le Bouclier canadien de l’ACEI, chiffré, avec un relais automatique. <a href="#connects">Détails plus bas.</a></p>
+                        <p><a href="https://github.com/cannux/cannux-defaults">cannux-defaults</a></p>
+                    </article>
+                    <article>
+                        <h3>Des images de test reproductibles</h3>
+                        <p>Chaque changement produit une image de test, la démarre et la vérifie. Compiler deux fois la même source donne des images identiques octet pour octet, chacune accompagnée d’une nomenclature logicielle (SBOM).</p>
+                        <p><a href="https://github.com/cannux/cannux-live">cannux-live</a></p>
+                    </article>
+                    <article>
+                        <h3>Un registre d’audit</h3>
+                        <p>Chaque examen de code est consigné selon le contenu exact du fichier et signé par son examinateur, pour qu’un examen ne couvre jamais en douce du code modifié depuis. Les outils et vérifications sont prêts pour les premiers examens.</p>
+                        <p><a href="/fr/audit/">État de l’audit</a></p>
+                    </article>
+                    <article>
+                        <h3>Des décisions au grand jour</h3>
+                        <p>Chaque choix important fait l’objet d’une décision publique, en français et en anglais, avec ses raisons et les options écartées.</p>
+                        <p><a href="https://github.com/cannux/cannux/tree/main/decisions">Décisions</a></p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="band tint" aria-labelledby="milestones">
+            <div class="wrap split">
+                <h2 id="milestones">Étapes vers 0.1</h2>
+                <div class="prose">
+                    <p class="intro">L’aperçu technique 0.1 sera la première version que tout le monde pourra télécharger et installer. Voici les étapes pour y arriver.</p>
+                    <ol class="milestones">
+                        <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Fondation choisie</strong>Debian 13, par vote de la communauté.</div><span class="state">Fait</span></li>
+                        <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Identité et réglages de Cannux</strong>Cannux 0.1 (juniper), heure et DNS canadiens.</div><span class="state">Fait</span></li>
+                        <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Images reproductibles et testées</strong>Compilées, testées au démarrage et vérifiées à chaque changement.</div><span class="state">Fait</span></li>
+                        <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Outils d’audit</strong>Format du registre, outil de signature, vérification automatique et page d’état.</div><span class="state">Fait</span></li>
+                        <li class="now"><span class="mark" aria-hidden="true">●</span><div><strong>Bureau par défaut</strong>La communauté le choisit en ce moment (décision 0002).</div><span class="state">En cours</span></li>
+                        <li><span class="mark" aria-hidden="true">○</span><div><strong>Installateur</strong>Calamares, aux couleurs de Cannux, pour l’installer sur de vrais ordinateurs.</div><span class="state">Prochaine</span></li>
+                        <li><span class="mark" aria-hidden="true">○</span><div><strong>Illustrations</strong>Fonds d’écran et thèmes de démarrage définitifs, avec Tuque.</div><span class="state">Prochaine</span></li>
+                        <li><span class="mark" aria-hidden="true">○</span><div><strong>Premiers examens</strong>En commençant par la base de confiance&nbsp;: compilateur, bibliothèques de base, noyau et chargeur d’amorçage.</div><span class="state">Prochaine</span></li>
+                        <li><span class="mark" aria-hidden="true">○</span><div><strong>Infrastructure canadienne</strong>Un miroir des sources et une archive de paquets hébergés au Canada.</div><span class="state">Plus tard</span></li>
+                        <li><span class="mark" aria-hidden="true">○</span><div><strong>Signature des versions</strong>Clés de signature conservées sur des clés de sécurité matérielles, jamais sur des serveurs de compilation hébergés.</div><span class="state">Plus tard</span></li>
+                        <li><span class="mark" aria-hidden="true">○</span><div><strong>Aperçu technique Cannux 0.1</strong>Une version signée&nbsp;: image d’installation, nomenclature logicielle et sommes de contrôle.</div><span class="state">Objectif</span></li>
+                    </ol>
+                    <p>Des images de test sont produites à chaque changement, mais elles ne sont pas signées et n’ont pas d’installateur; elles ne sont donc pas offertes en téléchargement. Le premier téléchargement sera la version 0.1 signée.</p>
+                    <p>Après 0.1, les aperçus se poursuivent jusqu’à une version stable 1.0&nbsp;: examen d’une plus grande partie du système, palier par palier, et passage de l’infrastructure du projet à un hébergement canadien.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band" aria-labelledby="connects">
+            <div class="wrap split">
+                <h2 id="connects">Avec quoi Cannux communique</h2>
+                <div class="prose">
+                    <p class="intro">Tout système d’exploitation communique avec des services externes. Cannux vous dit lesquels, et pourquoi.</p>
+                    <ul class="tier-list">
+                        <li><strong>Heure&nbsp;:</strong> l’horloge est réglée sur l’heure officielle du Canada, tenue par le Conseil national de recherches (<code>time.nrc.ca</code> et <code>time.chu.nrc.ca</code>), avec les serveurs de temps mondiaux de Debian en secours.</li>
+                        <li><strong>DNS&nbsp;:</strong> les noms de sites sont résolus par le <a href="https://www.cira.ca/en/canadian-shield/configure/">Bouclier canadien de l’ACEI</a>, exploité par l’organisme sans but lucratif qui gère le registre <code>.ca</code>, au niveau Protégé, qui bloque les sites connus de logiciels malveillants et d’hameçonnage. Les requêtes sont chiffrées lorsque le réseau le permet. Le DNS de votre réseau répond toujours à ses noms locaux.</li>
+                        <li><strong>Relais&nbsp;:</strong> si un réseau bloque le Bouclier canadien, comme le font certains réseaux d’hôtels et de milieux de travail, Cannux passe au DNS du réseau jusqu’à ce que le Bouclier soit de nouveau joignable.</li>
+                        <li><strong>Logiciels&nbsp;:</strong> pour l’instant, les paquets proviennent des serveurs de Debian. Un miroir de Cannux hébergé au Canada est prévu.</li>
+                    </ul>
+                    <p>Chacun de ces réglages peut être modifié ou désactivé; le <a href="https://github.com/cannux/cannux-defaults#paquets-et-réglages">guide de cannux-defaults</a> explique comment. Les raisons sont exposées dans la <a href="https://github.com/cannux/cannux/blob/main/decisions/0004-default-network-settings.md#0004-réglages-par-défaut-heure-dns-et-session-live">décision 0004</a>.</p>
+                    <p>Cannux est un projet communautaire indépendant, sans lien avec aucun gouvernement ni aucune entreprise. Il utilise des services publics comme les serveurs de temps du CNRC et le DNS de l’ACEI, comme tout le monde peut le faire.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band" aria-labelledby="codenames">
+            <div class="wrap split">
+                <h2 id="codenames">Noms de code des versions</h2>
+                <div class="prose">
+                    <p class="intro">Les versions antérieures à 1.0 portent le nom d’arbres indigènes du Canada, du plus petit au plus grand, pour que les noms grandissent avec le projet. Les versions stables porteront le nom d’animaux du Canada.</p>
+                    <div class="audit-table-wrap">
+                        <table class="audit-table">
+                            <caption>Noms de code avant 1.0 (<a href="https://github.com/cannux/cannux/blob/main/decisions/0003-release-codenames.md#0003-noms-de-code-des-versions">décision 0003</a>, proposée)</caption>
+                            <thead>
+                                <tr><th scope="col">Version</th><th scope="col">Nom de code</th><th scope="col">Arbre</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">0.1</th><td><code>juniper</code></td><td>Genévrier</td></tr>
+                                <tr><th scope="row">0.2</th><td><code>bog-birch</code></td><td>Bouleau nain</td></tr>
+                                <tr><th scope="row">0.3</th><td><code>mountain-ash</code></td><td>Sorbier</td></tr>
+                                <tr><th scope="row">0.4</th><td><code>chokecherry</code></td><td>Cerisier de Virginie</td></tr>
+                                <tr><th scope="row">0.5</th><td><code>canada-plum</code></td><td>Prunier noir</td></tr>
+                                <tr><th scope="row">0.6</th><td><code>serviceberry</code></td><td>Amélanchier</td></tr>
+                                <tr><th scope="row">0.7</th><td><code>striped-maple</code></td><td>Érable de Pennsylvanie</td></tr>
+                                <tr><th scope="row">0.8</th><td><code>black-willow</code></td><td>Saule noir</td></tr>
+                                <tr><th scope="row">0.9</th><td><code>paper-birch</code></td><td>Bouleau à papier</td></tr>
+                                <tr><th scope="row">0.10</th><td><code>black-spruce</code></td><td>Épinette noire</td></tr>
+                                <tr><th scope="row">0.11</th><td><code>black-cherry</code></td><td>Cerisier tardif</td></tr>
+                                <tr><th scope="row">0.12</th><td><code>butternut</code></td><td>Noyer cendré</td></tr>
+                                <tr><th scope="row">0.13</th><td><code>northern-red-oak</code></td><td>Chêne rouge</td></tr>
+                                <tr><th scope="row">0.14</th><td><code>eastern-hemlock</code></td><td>Pruche du Canada</td></tr>
+                                <tr><th scope="row">0.15</th><td><code>red-pine</code></td><td>Pin rouge</td></tr>
+                                <tr><th scope="row">0.16</th><td><code>silver-maple</code></td><td>Érable argenté</td></tr>
+                                <tr><th scope="row">0.17</th><td><code>black-maple</code></td><td>Érable noir</td></tr>
+                                <tr><th scope="row">0.18</th><td><code>eastern-white-pine</code></td><td>Pin blanc</td></tr>
+                                <tr><th scope="row">0.19</th><td><code>sitka-spruce</code></td><td>Épinette de Sitka</td></tr>
+                                <tr><th scope="row">0.20</th><td><code>western-redcedar</code></td><td>Thuya géant</td></tr>
+                                <tr><th scope="row">0.21</th><td><code>douglas-fir</code></td><td>Douglas taxifolié</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Si la version 1.0 arrive plus tôt, les noms restants ne seront pas utilisés.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band tint" aria-labelledby="say">
+            <div class="wrap split">
+                <h2 id="say">Donnez votre avis</h2>
+                <div class="prose">
+                    <p class="intro">Les grandes décisions sont ouvertes aux commentaires avant d’être définitives.</p>
+                    <ul class="tier-list">
+                        <li><strong>0002, bureau par défaut&nbsp;:</strong> <a href="https://github.com/cannux/cannux/discussions/31">votez au sondage de la communauté</a>.</li>
+                        <li><strong>0003, noms de code des versions&nbsp;:</strong> <a href="https://github.com/cannux/cannux/blob/main/decisions/0003-release-codenames.md#0003-noms-de-code-des-versions">proposée</a>.</li>
+                        <li><strong>0004, réglages par défaut (heure, DNS et session live)&nbsp;:</strong> <a href="https://github.com/cannux/cannux/blob/main/decisions/0004-default-network-settings.md#0004-réglages-par-défaut-heure-dns-et-session-live">proposée</a>.</li>
+                    </ul>
+                    <p>Commentez dans les <a href="https://github.com/cannux/cannux/discussions">discussions du projet</a>, ou consultez <a href="https://github.com/cannux/cannux/tree/main/decisions">toutes les décisions</a>.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="plaid" aria-hidden="true"></div>
+        <div class="wrap row">
+            <div class="links">
+                <a href="https://github.com/cannux/cannux/">GitHub — cannux</a>
+                <a href="/fr/roadmap/">Feuille de route</a>
+                <a href="/fr/audit/">État de l’audit</a>
+            </div>
+            <p class="note">Projet communautaire et indépendant, sans lien avec aucun gouvernement ni aucune entreprise. Développé de façon ouverte.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

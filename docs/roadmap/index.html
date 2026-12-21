@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Roadmap — Cannux</title>
+    <meta name="description" content="Where Cannux stands, what has been built so far, and the milestones to the Cannux 0.1 (juniper) Tech Preview.">
+    <meta name="theme-color" content="#F8F9F9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14171A" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <link rel="canonical" href="https://cannux.ca/roadmap/">
+    <link rel="alternate" hreflang="en" href="https://cannux.ca/roadmap/">
+    <link rel="alternate" hreflang="fr" href="https://cannux.ca/fr/roadmap/">
+    <link rel="alternate" hreflang="x-default" href="https://cannux.ca/roadmap/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_CA">
+    <meta property="og:locale:alternate" content="fr_CA">
+    <meta property="og:title" content="Cannux roadmap">
+    <meta property="og:description" content="What has been built so far, and the milestones to the Cannux 0.1 (juniper) Tech Preview.">
+    <meta property="og:url" content="https://cannux.ca/roadmap/">
+    <meta property="og:image" content="https://cannux.ca/images/cannux-social-preview.png">
+
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+
+<body>
+    <a class="skip" href="#top">Skip to content</a>
+    <div class="plaid" aria-hidden="true"></div>
+
+    <header class="top">
+        <div class="wrap topbar">
+            <a class="wordmark" href="/">
+                <img src="/images/favicon.svg" alt="" width="36" height="36">
+                <span>cannux<span class="tld">.ca</span></span>
+            </a>
+            <div class="menu">
+                <nav aria-label="Language">
+                    <a class="lang" href="/fr/roadmap/" lang="fr" hreflang="fr">Français</a>
+                </nav>
+                <nav aria-label="Contact">
+                    <a class="contact" href="mailto:hello@cannux.ca">Contact Us</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <div class="wrap page-head">
+            <p class="eyebrow"><a href="/#what">The plan</a> · Roadmap</p>
+            <h1>Roadmap</h1>
+            <p class="lede">Where Cannux stands today, what has been built so far, and what comes next on the way to the first release: the Cannux 0.1 (juniper) Tech Preview.</p>
+            <p class="status-line">Now: Cannux 0.1 (juniper) Tech Preview, in progress</p>
+        </div>
+
+        <section class="band" aria-labelledby="built">
+            <div class="wrap">
+                <h2 id="built">What's built so far</h2>
+                <p class="section-intro">Every piece is public, and every change is checked automatically.</p>
+                <div class="built">
+                    <article>
+                        <h3>A Debian foundation</h3>
+                        <p>Cannux is built on Debian 13 &ldquo;trixie&rdquo;, the community's choice. Debian's own work is used unchanged unless a review finds a problem.</p>
+                        <p><a href="https://github.com/cannux/cannux/blob/main/decisions/0001-foundation-debian.md">Decision 0001</a></p>
+                    </article>
+                    <article>
+                        <h3>A Cannux identity</h3>
+                        <p>Systems identify themselves as Cannux 0.1 (juniper) and remain fully compatible with Debian. Debian's source comes in through a signed, verified import.</p>
+                        <p><a href="https://github.com/cannux/cannux-base-files">cannux-base-files</a></p>
+                    </article>
+                    <article>
+                        <h3>Canadian defaults</h3>
+                        <p>The clock is set from Canada's official time, and DNS goes to CIRA Canadian Shield, encrypted, with an automatic fallback. <a href="#connects">Details below.</a></p>
+                        <p><a href="https://github.com/cannux/cannux-defaults">cannux-defaults</a></p>
+                    </article>
+                    <article>
+                        <h3>Reproducible test images</h3>
+                        <p>Every change builds a test image, boots it and checks it. Building the same source twice gives byte-for-byte identical images, and each comes with a software bill of materials (SBOM).</p>
+                        <p><a href="https://github.com/cannux/cannux-live">cannux-live</a></p>
+                    </article>
+                    <article>
+                        <h3>An audit ledger</h3>
+                        <p>Each code review is recorded by the file's exact content and signed by its reviewer, so a review never silently covers code that has since changed. The tools and checks are ready for the first reviews.</p>
+                        <p><a href="/audit/">Audit status</a></p>
+                    </article>
+                    <article>
+                        <h3>Decisions in the open</h3>
+                        <p>Every major choice is written up as a public decision record, in English and French, with the reasons and the alternatives that were turned down.</p>
+                        <p><a href="https://github.com/cannux/cannux/tree/main/decisions">Decision records</a></p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="band tint" aria-labelledby="milestones">
+            <div class="wrap split">
+                <h2 id="milestones">Milestones to 0.1</h2>
+                <div class="prose">
+                    <p class="intro">The 0.1 Tech Preview is the first release anyone can download and install. These are the steps to get there.</p>
+                    <ol class="milestones">
+                        <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Foundation chosen</strong>Debian 13, by community vote.</div><span class="state">Done</span></li>
+                        <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Cannux identity and defaults</strong>Cannux 0.1 (juniper), Canadian time and DNS.</div><span class="state">Done</span></li>
+                        <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Reproducible, tested images</strong>Built, boot-tested and checked on every change.</div><span class="state">Done</span></li>
+                        <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Audit tooling</strong>Ledger format, signing tool, automatic verification and status page.</div><span class="state">Done</span></li>
+                        <li class="now"><span class="mark" aria-hidden="true">●</span><div><strong>Default desktop</strong>The community is choosing it now (decision 0002).</div><span class="state">In progress</span></li>
+                        <li><span class="mark" aria-hidden="true">○</span><div><strong>Installer</strong>Calamares, with Cannux branding, to install on real machines.</div><span class="state">Next</span></li>
+                        <li><span class="mark" aria-hidden="true">○</span><div><strong>Artwork</strong>Final wallpapers and boot themes featuring Tuque.</div><span class="state">Next</span></li>
+                        <li><span class="mark" aria-hidden="true">○</span><div><strong>First reviews</strong>Starting with the trust root: compiler, core libraries, kernel and bootloader.</div><span class="state">Next</span></li>
+                        <li><span class="mark" aria-hidden="true">○</span><div><strong>Canadian infrastructure</strong>A source mirror and package archive hosted in Canada.</div><span class="state">Later</span></li>
+                        <li><span class="mark" aria-hidden="true">○</span><div><strong>Release signing</strong>Signing keys held on hardware security keys, never on hosted build machines.</div><span class="state">Later</span></li>
+                        <li><span class="mark" aria-hidden="true">○</span><div><strong>Cannux 0.1 Tech Preview</strong>A signed release: installer image, SBOM and checksums.</div><span class="state">Goal</span></li>
+                    </ol>
+                    <p>Test images are built on every change, but they are unsigned and have no installer, so they aren't offered for download. The first download will be the signed 0.1 release.</p>
+                    <p>After 0.1, previews continue toward a stable 1.0: reviewing more of the system, tier by tier, and moving the project's infrastructure to Canadian hosting.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band" aria-labelledby="connects">
+            <div class="wrap split">
+                <h2 id="connects">What Cannux connects to</h2>
+                <div class="prose">
+                    <p class="intro">Every operating system contacts outside services. Cannux tells you which ones, and why.</p>
+                    <ul class="tier-list">
+                        <li><strong>Time:</strong> the clock is set from Canada's official time, kept by the National Research Council (<code>time.nrc.ca</code> and <code>time.chu.nrc.ca</code>), with Debian's worldwide time servers as a fallback.</li>
+                        <li><strong>DNS:</strong> website names are looked up through <a href="https://www.cira.ca/en/canadian-shield/configure/">CIRA Canadian Shield</a>, run by the not-for-profit behind the <code>.ca</code> registry, at its Protected level, which blocks known malware and phishing sites. Lookups are encrypted where the network allows. Your network's own DNS still answers its local names.</li>
+                        <li><strong>Fallback:</strong> if a network blocks Canadian Shield, as some hotel and workplace networks do, Cannux switches to the network's DNS until Shield can be reached again.</li>
+                        <li><strong>Software:</strong> for now, packages come from Debian's servers. A Cannux mirror hosted in Canada is on the roadmap.</li>
+                    </ul>
+                    <p>Each of these can be changed or turned off; the <a href="https://github.com/cannux/cannux-defaults#default-settings">cannux-defaults guide</a> explains how. The reasons are set out in <a href="https://github.com/cannux/cannux/blob/main/decisions/0004-default-network-settings.md">decision 0004</a>.</p>
+                    <p>Cannux is an independent community project, not affiliated with any government or company. It uses public services such as NRC's time servers and CIRA's DNS the same way anyone can.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band" aria-labelledby="codenames">
+            <div class="wrap split">
+                <h2 id="codenames">Release codenames</h2>
+                <div class="prose">
+                    <p class="intro">Releases before 1.0 are named after trees native to Canada, from smallest to largest, so the names grow with the project. Stable releases will be named after Canadian animals.</p>
+                    <div class="audit-table-wrap">
+                        <table class="audit-table">
+                            <caption>Pre-1.0 codenames (<a href="https://github.com/cannux/cannux/blob/main/decisions/0003-release-codenames.md">decision 0003</a>, proposed)</caption>
+                            <thead>
+                                <tr><th scope="col">Release</th><th scope="col">Codename</th><th scope="col">Tree</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">0.1</th><td><code>juniper</code></td><td>Juniper</td></tr>
+                                <tr><th scope="row">0.2</th><td><code>bog-birch</code></td><td>Bog birch</td></tr>
+                                <tr><th scope="row">0.3</th><td><code>mountain-ash</code></td><td>Mountain-ash</td></tr>
+                                <tr><th scope="row">0.4</th><td><code>chokecherry</code></td><td>Chokecherry</td></tr>
+                                <tr><th scope="row">0.5</th><td><code>canada-plum</code></td><td>Canada plum</td></tr>
+                                <tr><th scope="row">0.6</th><td><code>serviceberry</code></td><td>Serviceberry</td></tr>
+                                <tr><th scope="row">0.7</th><td><code>striped-maple</code></td><td>Striped maple</td></tr>
+                                <tr><th scope="row">0.8</th><td><code>black-willow</code></td><td>Black willow</td></tr>
+                                <tr><th scope="row">0.9</th><td><code>paper-birch</code></td><td>Paper birch</td></tr>
+                                <tr><th scope="row">0.10</th><td><code>black-spruce</code></td><td>Black spruce</td></tr>
+                                <tr><th scope="row">0.11</th><td><code>black-cherry</code></td><td>Black cherry</td></tr>
+                                <tr><th scope="row">0.12</th><td><code>butternut</code></td><td>Butternut</td></tr>
+                                <tr><th scope="row">0.13</th><td><code>northern-red-oak</code></td><td>Northern red oak</td></tr>
+                                <tr><th scope="row">0.14</th><td><code>eastern-hemlock</code></td><td>Eastern hemlock</td></tr>
+                                <tr><th scope="row">0.15</th><td><code>red-pine</code></td><td>Red pine</td></tr>
+                                <tr><th scope="row">0.16</th><td><code>silver-maple</code></td><td>Silver maple</td></tr>
+                                <tr><th scope="row">0.17</th><td><code>black-maple</code></td><td>Black maple</td></tr>
+                                <tr><th scope="row">0.18</th><td><code>eastern-white-pine</code></td><td>Eastern white pine</td></tr>
+                                <tr><th scope="row">0.19</th><td><code>sitka-spruce</code></td><td>Sitka spruce</td></tr>
+                                <tr><th scope="row">0.20</th><td><code>western-redcedar</code></td><td>Western redcedar</td></tr>
+                                <tr><th scope="row">0.21</th><td><code>douglas-fir</code></td><td>Douglas-fir</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>If 1.0 arrives sooner, the remaining names are simply not used.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band tint" aria-labelledby="say">
+            <div class="wrap split">
+                <h2 id="say">Have your say</h2>
+                <div class="prose">
+                    <p class="intro">Big decisions are open for comment before they're final.</p>
+                    <ul class="tier-list">
+                        <li><strong>0002, default desktop:</strong> <a href="https://github.com/cannux/cannux/discussions/31">vote in the community poll</a>.</li>
+                        <li><strong>0003, release codenames:</strong> <a href="https://github.com/cannux/cannux/blob/main/decisions/0003-release-codenames.md">proposed</a>.</li>
+                        <li><strong>0004, default time, DNS and live session settings:</strong> <a href="https://github.com/cannux/cannux/blob/main/decisions/0004-default-network-settings.md">proposed</a>.</li>
+                    </ul>
+                    <p>Comment in the <a href="https://github.com/cannux/cannux/discussions">project discussions</a>, or browse <a href="https://github.com/cannux/cannux/tree/main/decisions">all decision records</a>.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="plaid" aria-hidden="true"></div>
+        <div class="wrap row">
+            <div class="links">
+                <a href="https://github.com/cannux/cannux/">GitHub — cannux</a>
+                <a href="/roadmap/">Roadmap</a>
+                <a href="/audit/">Audit status</a>
+            </div>
+            <p class="note">Community-run and independent: not affiliated with any government or company. Built in the open.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
