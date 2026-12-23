@@ -7,7 +7,7 @@
 | **Status** | Proposed |
 | **Date** | 2026-12-19 |
 | **Deciders** | Cannux maintainers |
-| **Discussion** | *To be opened* |
+| **Discussion** | [Discussion #32: release codenames](https://github.com/orgs/cannux/discussions/32) |
 
 ## Context
 
@@ -84,7 +84,7 @@ DEBIAN_CODENAME=trixie
 | **Statut** | Proposée |
 | **Date** | 2026-12-19 |
 | **Décideurs** | Responsables de Cannux |
-| **Discussion** | *À ouvrir* |
+| **Discussion** | [Discussion n° 32 : noms de code des versions](https://github.com/orgs/cannux/discussions/32) |
 
 ## Contexte
 

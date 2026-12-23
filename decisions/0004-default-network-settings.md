@@ -7,7 +7,7 @@
 | **Status** | Proposed |
 | **Date** | 2026-12-20 |
 | **Deciders** | Cannux maintainers |
-| **Discussion** | *To be opened* |
+| **Discussion** | [Discussion #33: default time, DNS and live session settings](https://github.com/orgs/cannux/discussions/33) |
 
 ## Context
 
@@ -57,7 +57,7 @@ Every setting is a drop-in file in `/usr/lib`. Administrators can override any o
 | **Statut** | Proposée |
 | **Date** | 2026-12-20 |
 | **Décideurs** | Responsables de Cannux |
-| **Discussion** | *À ouvrir* |
+| **Discussion** | [Discussion n° 33 : réglages par défaut (heure, DNS et session live)](https://github.com/orgs/cannux/discussions/33) |
 
 ## Contexte
 

@@ -7,7 +7,7 @@
 | **Status** | Proposed |
 | **Date** | 2026-12-22 |
 | **Deciders** | Cannux maintainers |
-| **Discussion** | *To be opened* |
+| **Discussion** | [Discussion #34: default languages, automatic updates and firewall](https://github.com/orgs/cannux/discussions/34) |
 
 ## Context
 
@@ -68,7 +68,7 @@ When that happens, the Cannux archive's own name and codename will identify its 
 | **Statut** | Proposée |
 | **Date** | 2026-12-22 |
 | **Décideurs** | Responsables de Cannux |
-| **Discussion** | *À ouvrir* |
+| **Discussion** | [Discussion n° 34 : langues, mises à jour automatiques et pare-feu par défaut](https://github.com/orgs/cannux/discussions/34) |
 
 ## Contexte
 
