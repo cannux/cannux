@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>How we build Cannux — Cannux</title>
+    <meta name="description" content="How Cannux is built from source, tested and checked, how you can verify each step yourself, and what isn't in place yet.">
+    <meta name="theme-color" content="#F8F9F9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14171A" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <link rel="canonical" href="https://cannux.ca/how-we-build/">
+    <link rel="alternate" hreflang="en" href="https://cannux.ca/how-we-build/">
+    <link rel="alternate" hreflang="fr" href="https://cannux.ca/fr/how-we-build/">
+    <link rel="alternate" hreflang="x-default" href="https://cannux.ca/how-we-build/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_CA">
+    <meta property="og:locale:alternate" content="fr_CA">
+    <meta property="og:title" content="How we build Cannux">
+    <meta property="og:description" content="Every step from source to image, how to check it yourself, and what isn't in place yet.">
+    <meta property="og:url" content="https://cannux.ca/how-we-build/">
+    <meta property="og:image" content="https://cannux.ca/images/cannux-social-preview.png">
+
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+
+<body>
+    <a class="skip" href="#top">Skip to content</a>
+    <div class="plaid" aria-hidden="true"></div>
+
+    <header class="top">
+        <div class="wrap topbar">
+            <a class="wordmark" href="/">
+                <img src="/images/favicon.svg" alt="" width="36" height="36">
+                <span>cannux<span class="tld">.ca</span></span>
+            </a>
+            <div class="menu">
+                <nav aria-label="Language">
+                    <a class="lang" href="/fr/how-we-build/" lang="fr" hreflang="fr">Français</a>
+                </nav>
+                <nav aria-label="Contact">
+                    <a class="contact" href="mailto:hello@cannux.ca">Contact Us</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <div class="wrap page-head">
+            <p class="eyebrow"><a href="/#what">The plan</a> · How we build Cannux</p>
+            <h1>How we build Cannux</h1>
+            <p class="lede">An operating system asks for a lot of trust. Cannux tries to earn it by making each step from source code to finished image public and checkable. This page explains those steps, how you can check them yourself, and what isn't in place yet.</p>
+        </div>
+
+        <section class="band" aria-labelledby="steps">
+            <div class="wrap split">
+                <h2 id="steps">From source to image</h2>
+                <div class="prose">
+                    <p class="intro">Every test image goes through these steps automatically. Each one links to the code that does it.</p>
+                    <ol class="tier-list">
+                        <li><strong>Debian's packages, and Cannux's own.</strong> The image is made of Debian 13's packages, used as Debian builds them, plus a few Cannux packages built from source. Where Cannux changes a Debian package, such as <code>base-files</code>, a weekly job brings each new Debian version into a branch of its own and opens a pull request, so Debian's changes and Cannux's stay separate and visible. <a href="https://github.com/cannux/cannux-base-files#how-it-works">How the import works</a></li>
+                        <li><strong>Every change signed.</strong> Every commit to a Cannux repository must be signed, so each change can be traced to the person who made it, and contributions are reviewed by the project's maintainers before they're merged. The automated build steps use outside tools pinned to exact versions, updated only through pull requests.</li>
+                        <li><strong>Pinned to exact commits.</strong> The image is built from Cannux's own packages at exact, full commit IDs, listed in one file. The build refuses anything less precise, so the same image description always means the same code. <a href="https://github.com/cannux/cannux-live/blob/main/packages/sources">packages/sources</a></li>
+                        <li><strong>Built from scratch, the same way every time.</strong> Each image is built from nothing in a fresh Debian 13 container, by the same commands anyone can run. Timestamps come from the commit, not the clock, so the build doesn't depend on when it runs. <a href="https://github.com/cannux/cannux-live/blob/main/Makefile">Makefile</a></li>
+                        <li><strong>Boot-tested.</strong> Each image is started in a virtual machine, where a check confirms it came up as it should: the Cannux identity, the live user, Canadian time and DNS, and a single network setup. If any check fails, so does the build. <a href="https://github.com/cannux/cannux-live/blob/main/config/includes.chroot/usr/lib/cannux/boot-check">The boot check</a></li>
+                        <li><strong>A list of everything inside.</strong> Each image comes with a software bill of materials (SBOM), in the CycloneDX format, listing every package and its exact version, and with SHA-256 checksums of every file produced. <a href="https://github.com/cannux/cannux-live/blob/main/scripts/sbom.py">sbom.py</a></li>
+                        <li><strong>Reproducible.</strong> Every week, and on demand, the image is built twice from scratch and the two results are compared byte for byte. Identical results mean anyone building the same commit gets the same image, so nothing can be slipped in during the build. If they ever differ, the report lists exactly which files did. <a href="https://github.com/cannux/cannux-live/blob/main/scripts/reproducibility-check.sh">reproducibility-check.sh</a></li>
+                    </ol>
+                    <p>The same care goes into Cannux's own packages: their settings are checked automatically on every change, and the reasons for each default are public in the <a href="https://github.com/cannux/cannux/tree/main/decisions">decision records</a>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band tint" aria-labelledby="reviews">
+            <div class="wrap split">
+                <h2 id="reviews">Code reviews</h2>
+                <div class="prose">
+                    <p class="intro">Building reproducibly proves the image matches its source. Reviews are about whether the source itself can be trusted.</p>
+                    <p>Each review is recorded in a public ledger by the exact content of the files reviewed (their SHA-256 hash), with the verdict, what the reviewer looked at, and who they are, and it is signed by the reviewer. A review never silently covers code that has changed since, and an automatic check rejects any entry that isn't signed by a registered reviewer.</p>
+                    <p>The tools and checks are ready, and reviews start with the trust root: the compiler, core libraries, kernel and boot loader. Progress is published on the <a href="/audit/">audit status page</a>, updated every day.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band" aria-labelledby="check">
+            <div class="wrap split">
+                <h2 id="check">Check it yourself</h2>
+                <div class="prose">
+                    <p class="intro">You don't have to take any of this on trust. Here's how to check it.</p>
+                    <ol class="tier-list">
+                        <li><strong>See what goes in.</strong> Read <a href="https://github.com/cannux/cannux-live/blob/main/packages/sources">packages/sources</a> for the exact commit of each Cannux package, and the <a href="https://github.com/cannux/cannux-live/tree/main/config/package-lists">package lists</a> for everything from Debian.</li>
+                        <li><strong>Watch it being built.</strong> Every build, boot test and reproducibility check is public, with its full log, on the <a href="https://github.com/cannux/cannux-live/actions">cannux-live Actions page</a>. Each build's SBOM and checksums can be downloaded there, with a GitHub account, for 14 days.</li>
+                        <li><strong>Build it yourself.</strong> On Debian 13, as root, with a copy of <a href="https://github.com/cannux/cannux-live">cannux-live</a>:</li>
+                    </ol>
+                    <pre class="audit-cmd">apt install live-build xorriso qemu-system-x86 python3 make git
+make build            # about 10 to 20 minutes
+make sbom checksums
+make test             # boots the image in a virtual machine</pre>
+                    <p>Built from the same commit at about the same time, your image should be identical to the one built by Cannux: compare the checksums. For now, builds fetch packages from Debian's live servers, so builds done days apart can differ when Debian publishes an update in between. That's a real difference in content, not a build problem.</p>
+                    <p>Found something that doesn't match? Please <a href="https://github.com/cannux/cannux-live/issues">open an issue</a>, or report it privately under the <a href="https://github.com/cannux/.github/blob/main/SECURITY.md">security policy</a> if it could be a security problem.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band tint" aria-labelledby="not-yet">
+            <div class="wrap split">
+                <h2 id="not-yet">Not there yet</h2>
+                <div class="prose">
+                    <p class="intro">Saying what isn't done is part of being trustworthy. These are on the <a href="/roadmap/">roadmap</a>.</p>
+                    <ul class="tier-list">
+                        <li><strong>No signed releases.</strong> Test images aren't signed, so they aren't offered for download. Release signing will use keys held on hardware security keys and will never run on hosted build machines like GitHub's.</li>
+                        <li><strong>Updates aren't reviewed by Cannux yet.</strong> Until Cannux runs its own package archive in Canada, packages and updates come straight from Debian's servers, as on any Debian system (<a href="https://github.com/cannux/cannux/blob/main/decisions/0005-baseline-system-defaults.md#updates-before-and-after-the-cannux-archive">decision 0005</a>).</li>
+                        <li><strong>No fixed package snapshots.</strong> Builds use Debian's live servers rather than dated snapshots, which is why builds days apart can differ. Snapshots come with the Canadian mirror.</li>
+                        <li><strong>Debian's packages aren't rebuilt by Cannux yet.</strong> They're used as Debian builds them. Rebuilding them from source in Canada comes with the Canadian infrastructure.</li>
+                        <li><strong>No reviews recorded yet.</strong> The ledger and its checks are ready; the first reviews are next.</li>
+                        <li><strong>Hosted on GitHub for now.</strong> A practical compromise while the project is young. Moving to Canadian hosting is part of the plan.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="plaid" aria-hidden="true"></div>
+        <div class="wrap row">
+            <div class="links">
+                <a href="https://github.com/cannux/cannux/">GitHub — cannux</a>
+                <a href="/roadmap/">Roadmap</a>
+                <a href="/how-we-build/">How we build</a>
+                <a href="/audit/">Audit status</a>
+            </div>
+            <p class="note">Community-run and independent: not affiliated with any government or company. Built in the open.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

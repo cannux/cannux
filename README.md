@@ -20,7 +20,7 @@ Cannux is an effort to build a sovereign Canadian Linux distribution: an operati
 
 The goal is not to reinvent everything from scratch, but to create a trusted, community-driven platform that Canadians can understand, audit, contribute to, and ultimately rely on.
 
-> **Status: early days.** There is no release to download yet. Cannux is built on **Debian** ([decision 0001](decisions/0001-foundation-debian.md)), and test images of **Cannux 0.1 (juniper)** are built, boot-tested and checked for reproducibility on every change in [cannux-live](https://github.com/cannux/cannux-live). The installer's groundwork is ready in [cannux-installer](https://github.com/cannux/cannux-installer), and joins the images once the default desktop is chosen. The infrastructure to mirror, review and rebuild Debian in Canada comes next. See the [roadmap](https://cannux.ca/roadmap/).
+> **Status: early days.** There is no release to download yet. Cannux is built on **Debian** ([decision 0001](decisions/0001-foundation-debian.md)), and test images of **Cannux 0.1 (juniper)** are built and boot-tested on every change, and checked for reproducibility every week, in [cannux-live](https://github.com/cannux/cannux-live). The installer's groundwork is ready in [cannux-installer](https://github.com/cannux/cannux-installer), and joins the images once the default desktop is chosen. The infrastructure to mirror, review and rebuild Debian in Canada comes next. See the [roadmap](https://cannux.ca/roadmap/).
 
 ## Why
 
@@ -34,7 +34,7 @@ This is not about isolation. It is about resilience, transparency, and ensuring 
 
 1. **Select a foundation.** ✅ Done. Cannux is based on **Debian**, starting with Debian 13 "trixie". Debian was the community's choice in the poll, and it is governed by its volunteers rather than a single company, has a strong record on security and reproducible builds, and has one of the largest software ecosystems in Linux. Cannux is a Debian derivative: all of Debian's source is mirrored and rebuilt in Canada, and changed only where a review finds a problem. [Read the full decision.](decisions/0001-foundation-debian.md)
 2. **Conduct a comprehensive review.** This is where we are heading next. Systematically audit the code, dependencies, infrastructure, and build processes, to understand exactly what is included, where it comes from, and what risks exist.
-3. **Build and verify.** Started: unsigned test images of Cannux 0.1 (juniper), with Cannux's identity and Canadian defaults, are reproducible and boot-tested on every change. Add the features, tools, and services needed for a complete operating system. Every change is reviewed, tested, and verified to the same auditing standard, so that trust is built in from day one.
+3. **Build and verify.** Started: unsigned test images of Cannux 0.1 (juniper), with Cannux's identity and Canadian defaults, are built and boot-tested on every change, and checked every week for reproducibility ([how we build Cannux](https://cannux.ca/how-we-build/)). Add the features, tools, and services needed for a complete operating system. Every change is reviewed, tested, and verified to the same auditing standard, so that trust is built in from day one.
 
 ## How to help
 

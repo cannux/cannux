@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Comment nous bâtissons Cannux — Cannux</title>
+    <meta name="description" content="Comment Cannux est compilé à partir du code source, testé et vérifié, comment vérifier chaque étape vous-même, et ce qui n'est pas encore en place.">
+    <meta name="theme-color" content="#F8F9F9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14171A" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <link rel="canonical" href="https://cannux.ca/fr/how-we-build/">
+    <link rel="alternate" hreflang="en" href="https://cannux.ca/how-we-build/">
+    <link rel="alternate" hreflang="fr" href="https://cannux.ca/fr/how-we-build/">
+    <link rel="alternate" hreflang="x-default" href="https://cannux.ca/how-we-build/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_CA">
+    <meta property="og:locale:alternate" content="en_CA">
+    <meta property="og:title" content="Comment nous bâtissons Cannux">
+    <meta property="og:description" content="Chaque étape, du code source à l'image, comment la vérifier vous-même, et ce qui n'est pas encore en place.">
+    <meta property="og:url" content="https://cannux.ca/fr/how-we-build/">
+    <meta property="og:image" content="https://cannux.ca/images/cannux-social-preview.png">
+
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+
+<body>
+    <a class="skip" href="#top">Passer au contenu</a>
+    <div class="plaid" aria-hidden="true"></div>
+
+    <header class="top">
+        <div class="wrap topbar">
+            <a class="wordmark" href="/fr/">
+                <img src="/images/favicon.svg" alt="" width="36" height="36">
+                <span>cannux<span class="tld">.ca</span></span>
+            </a>
+            <div class="menu">
+                <nav aria-label="Langue">
+                    <a class="lang" href="/how-we-build/" lang="en" hreflang="en">English</a>
+                </nav>
+                <nav aria-label="Contact">
+                    <a class="contact" href="mailto:hello@cannux.ca">Contactez-nous</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <div class="wrap page-head">
+            <p class="eyebrow"><a href="/fr/#what">Le plan</a> · Comment nous bâtissons Cannux</p>
+            <h1>Comment nous bâtissons Cannux</h1>
+            <p class="lede">Un système d’exploitation demande beaucoup de confiance. Cannux cherche à la mériter en rendant chaque étape, du code source à l’image finale, publique et vérifiable. Cette page explique ces étapes, comment les vérifier vous-même, et ce qui n’est pas encore en place.</p>
+        </div>
+
+        <section class="band" aria-labelledby="steps">
+            <div class="wrap split">
+                <h2 id="steps">Du code source à l’image</h2>
+                <div class="prose">
+                    <p class="intro">Chaque image de test passe automatiquement par ces étapes. Chacune renvoie au code qui la réalise.</p>
+                    <ol class="tier-list">
+                        <li><strong>Les paquets de Debian, et ceux de Cannux.</strong> L’image est faite des paquets de Debian 13, utilisés tels que Debian les compile, et de quelques paquets de Cannux compilés à partir du code source. Lorsque Cannux modifie un paquet de Debian, comme <code>base-files</code>, une tâche hebdomadaire place chaque nouvelle version de Debian dans une branche à part et ouvre une demande de fusion (pull request), pour que les modifications de Debian et celles de Cannux restent distinctes et visibles. <a href="https://github.com/cannux/cannux-base-files#how-it-works">Fonctionnement de l’importation</a></li>
+                        <li><strong>Chaque modification est signée.</strong> Chaque validation (commit) dans un dépôt de Cannux doit être signée, pour que chaque modification puisse être reliée à la personne qui l’a faite, et les contributions sont examinées par les responsables du projet avant d’être fusionnées. Les étapes de compilation automatiques utilisent des outils externes fixés à des versions exactes, mis à jour uniquement par des demandes de fusion.</li>
+                        <li><strong>Fixé à des validations exactes.</strong> L’image est compilée à partir des paquets de Cannux à des identifiants de validation exacts et complets, réunis dans un seul fichier. La compilation refuse toute référence moins précise : la même description d’image correspond donc toujours au même code. <a href="https://github.com/cannux/cannux-live/blob/main/packages/sources">packages/sources</a></li>
+                        <li><strong>Compilé à partir de zéro, toujours de la même façon.</strong> Chaque image est compilée à partir de rien dans un conteneur Debian 13 neuf, avec les mêmes commandes que tout le monde peut exécuter. Les horodatages viennent de la validation, pas de l’horloge : la compilation ne dépend donc pas du moment où elle s’exécute. <a href="https://github.com/cannux/cannux-live/blob/main/Makefile">Makefile</a></li>
+                        <li><strong>Testé au démarrage.</strong> Chaque image est démarrée dans une machine virtuelle, où une vérification confirme qu’elle fonctionne comme prévu : l’identité de Cannux, l’utilisateur live, l’heure et le DNS canadiens, et une seule configuration réseau. Si une vérification échoue, la compilation échoue aussi. <a href="https://github.com/cannux/cannux-live/blob/main/config/includes.chroot/usr/lib/cannux/boot-check">La vérification au démarrage</a></li>
+                        <li><strong>La liste de tout ce qu’elle contient.</strong> Chaque image est accompagnée d’une nomenclature logicielle (SBOM), au format CycloneDX, qui énumère chaque paquet et sa version exacte, et des sommes de contrôle SHA-256 de chaque fichier produit. <a href="https://github.com/cannux/cannux-live/blob/main/scripts/sbom.py">sbom.py</a></li>
+                        <li><strong>Reproductible.</strong> Chaque semaine, et sur demande, l’image est compilée deux fois à partir de zéro et les deux résultats sont comparés octet par octet. Des résultats identiques signifient que quiconque compile la même validation obtient la même image : rien ne peut donc être glissé pendant la compilation. S’ils diffèrent un jour, le rapport indique exactement quels fichiers diffèrent. <a href="https://github.com/cannux/cannux-live/blob/main/scripts/reproducibility-check.sh">reproducibility-check.sh</a></li>
+                    </ol>
+                    <p>Les paquets de Cannux font l’objet du même soin : leurs réglages sont vérifiés automatiquement à chaque changement, et les raisons de chaque réglage par défaut sont publiques dans les <a href="https://github.com/cannux/cannux/tree/main/decisions">décisions du projet</a>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band tint" aria-labelledby="reviews">
+            <div class="wrap split">
+                <h2 id="reviews">Examens du code</h2>
+                <div class="prose">
+                    <p class="intro">Une compilation reproductible prouve que l’image correspond à son code source. Les examens portent sur la confiance qu’on peut accorder au code source lui-même.</p>
+                    <p>Chaque examen est consigné dans un registre public selon le contenu exact des fichiers examinés (leur empreinte SHA-256), avec le verdict, ce que l’examinateur a regardé et son identité, et il est signé par l’examinateur. Un examen ne couvre donc jamais en silence du code modifié depuis, et une vérification automatique rejette toute inscription qui n’est pas signée par un examinateur inscrit.</p>
+                    <p>Les outils et les vérifications sont prêts, et les examens commencent par la racine de confiance : le compilateur, les bibliothèques de base, le noyau et le chargeur d’amorçage. L’avancement est publié sur la <a href="/fr/audit/">page d’état de l’audit</a>, mise à jour chaque jour.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band" aria-labelledby="check">
+            <div class="wrap split">
+                <h2 id="check">Vérifiez vous-même</h2>
+                <div class="prose">
+                    <p class="intro">Vous n’avez rien à croire sur parole. Voici comment vérifier.</p>
+                    <ol class="tier-list">
+                        <li><strong>Voyez ce qui entre dans l’image.</strong> Lisez <a href="https://github.com/cannux/cannux-live/blob/main/packages/sources">packages/sources</a> pour la validation exacte de chaque paquet de Cannux, et les <a href="https://github.com/cannux/cannux-live/tree/main/config/package-lists">listes de paquets</a> pour tout ce qui vient de Debian.</li>
+                        <li><strong>Suivez la compilation.</strong> Chaque compilation, test de démarrage et vérification de reproductibilité est public, avec son journal complet, sur la <a href="https://github.com/cannux/cannux-live/actions">page Actions de cannux-live</a>. La nomenclature et les sommes de contrôle de chaque compilation peuvent y être téléchargées, avec un compte GitHub, pendant 14 jours.</li>
+                        <li><strong>Compilez-la vous-même.</strong> Sur Debian 13, en tant que root, avec une copie de <a href="https://github.com/cannux/cannux-live">cannux-live</a> :</li>
+                    </ol>
+                    <pre class="audit-cmd">apt install live-build xorriso qemu-system-x86 python3 make git
+make build            # environ 10 à 20 minutes
+make sbom checksums
+make test             # démarre l’image dans une machine virtuelle</pre>
+                    <p>Compilée à partir de la même validation, à peu près au même moment, votre image devrait être identique à celle compilée par Cannux : comparez les sommes de contrôle. Pour l’instant, les compilations téléchargent les paquets depuis les serveurs de Debian en direct; des compilations faites à quelques jours d’intervalle peuvent donc différer si Debian publie une mise à jour entre-temps. C’est une vraie différence de contenu, pas un problème de compilation.</p>
+                    <p>Quelque chose ne correspond pas? Veuillez <a href="https://github.com/cannux/cannux-live/issues">ouvrir un signalement</a>, ou le signaler en privé selon la <a href="https://github.com/cannux/.github/blob/main/SECURITY.md#politique-de-sécurité">politique de sécurité</a> s’il pourrait s’agir d’un problème de sécurité.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band tint" aria-labelledby="not-yet">
+            <div class="wrap split">
+                <h2 id="not-yet">Pas encore en place</h2>
+                <div class="prose">
+                    <p class="intro">Dire ce qui n’est pas fait fait partie de la confiance. Tout cela figure dans la <a href="/fr/roadmap/">feuille de route</a>.</p>
+                    <ul class="tier-list">
+                        <li><strong>Aucune version signée.</strong> Les images de test ne sont pas signées; elles ne sont donc pas offertes au téléchargement. La signature des versions utilisera des clés conservées sur des clés de sécurité matérielles et ne se fera jamais sur des machines de compilation hébergées comme celles de GitHub.</li>
+                        <li><strong>Les mises à jour ne sont pas encore examinées par Cannux.</strong> Tant que Cannux n’exploite pas sa propre archive de paquets au Canada, les paquets et les mises à jour viennent directement des serveurs de Debian, comme sur tout système Debian (<a href="https://github.com/cannux/cannux/blob/main/decisions/0005-baseline-system-defaults.md#les-mises-à-jour-avant-et-après-larchive-de-cannux">décision 0005</a>).</li>
+                        <li><strong>Pas d’instantanés fixes des paquets.</strong> Les compilations utilisent les serveurs de Debian en direct plutôt que des instantanés datés, d’où les écarts possibles entre des compilations faites à quelques jours d’intervalle. Les instantanés viendront avec le miroir canadien.</li>
+                        <li><strong>Les paquets de Debian ne sont pas encore recompilés par Cannux.</strong> Ils sont utilisés tels que Debian les compile. Leur recompilation à partir du code source au Canada viendra avec l’infrastructure canadienne.</li>
+                        <li><strong>Aucun examen consigné pour l’instant.</strong> Le registre et ses vérifications sont prêts; les premiers examens sont la prochaine étape.</li>
+                        <li><strong>Hébergé sur GitHub pour l’instant.</strong> Un compromis pratique pendant que le projet est jeune. Le passage à un hébergement canadien fait partie du plan.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="plaid" aria-hidden="true"></div>
+        <div class="wrap row">
+            <div class="links">
+                <a href="https://github.com/cannux/cannux/">GitHub — cannux</a>
+                <a href="/fr/roadmap/">Feuille de route</a>
+                <a href="/fr/how-we-build/">Comment nous bâtissons</a>
+                <a href="/fr/audit/">État de l’audit</a>
+            </div>
+            <p class="note">Projet communautaire et indépendant, sans lien avec aucun gouvernement ni aucune entreprise. Développé de façon ouverte.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
