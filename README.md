@@ -20,7 +20,7 @@ Cannux is an effort to build a sovereign Canadian Linux distribution: an operati
 
 The goal is not to reinvent everything from scratch, but to create a trusted, community-driven platform that Canadians can understand, audit, contribute to, and ultimately rely on.
 
-> **Status: early days.** There is no release to download yet. Cannux is built on **Debian** ([decision 0001](decisions/0001-foundation-debian.md)), and test images of **Cannux 0.1 (juniper)** are built, boot-tested and checked for reproducibility on every change in [cannux-live](https://github.com/cannux/cannux-live). The infrastructure to mirror, review and rebuild Debian in Canada comes next.
+> **Status: early days.** There is no release to download yet. Cannux is built on **Debian** ([decision 0001](decisions/0001-foundation-debian.md)), and test images of **Cannux 0.1 (juniper)** are built, boot-tested and checked for reproducibility on every change in [cannux-live](https://github.com/cannux/cannux-live). The installer's groundwork is ready in [cannux-installer](https://github.com/cannux/cannux-installer), and joins the images once the default desktop is chosen. The infrastructure to mirror, review and rebuild Debian in Canada comes next. See the [roadmap](https://cannux.ca/roadmap/).
 
 ## Why
 
@@ -55,6 +55,22 @@ The mascot is **Tuque**, the Canadian cousin of Tux, the Linux penguin created b
 ## A note on GitHub
 
 Yes, a sovereignty project hosted on GitHub. It is a practical compromise: GitHub is the largest platform for open source collaboration and makes it easy to start a project and attract contributors. As Cannux grows and secures funding, we intend to evaluate Canadian-hosted alternatives for source control, issue tracking, package distribution, and project infrastructure.
+
+## Repositories
+
+| Repository | What it holds |
+| --- | --- |
+| [cannux](https://github.com/cannux/cannux) | This one: the plan, [decision records](decisions/README.md) and the website |
+| [cannux-live](https://github.com/cannux/cannux-live) | Builds the Cannux live image, boot-tests it and checks it is reproducible |
+| [cannux-installer](https://github.com/cannux/cannux-installer) | The installer: Calamares settings, branding and helper scripts |
+| [cannux-base-files](https://github.com/cannux/cannux-base-files) | Debian's `base-files` with Cannux's identity (name, version, codename) |
+| [cannux-defaults](https://github.com/cannux/cannux-defaults) | Cannux's default settings and the packages every system includes |
+| [cannux-artwork](https://github.com/cannux/cannux-artwork) | Tuque, wallpapers, and boot and login themes |
+| [cannux-archive-keyring](https://github.com/cannux/cannux-archive-keyring) | The keys that will sign the Cannux package archive |
+| [cannux-audit](https://github.com/cannux/cannux-audit) | The signed record of every code review |
+| [cannux-ledger](https://github.com/cannux/cannux-ledger) | The tool reviewers use to record and check reviews |
+| [cannux-infra](https://github.com/cannux/cannux-infra) | Plans and setup for Cannux's servers and Canadian mirror |
+| [.github](https://github.com/cannux/.github) | Governance, the contributing guide, the code of conduct and the security policy |
 
 ## Repository layout
 
