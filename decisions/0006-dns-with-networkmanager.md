@@ -7,7 +7,7 @@
 | **Status** | Proposed |
 | **Date** | 2026-12-26 |
 | **Deciders** | Cannux maintainers |
-| **Discussion** | To be opened |
+| **Discussion** | [Discussion #35: keeping Cannux's DNS settings with NetworkManager](https://github.com/orgs/cannux/discussions/35) |
 
 ## Context
 
@@ -57,7 +57,7 @@ Both NetworkManager files can be turned off with a file of the same name in `/et
 | **Statut** | Proposée |
 | **Date** | 2026-12-26 |
 | **Décideurs** | Responsables de Cannux |
-| **Discussion** | À venir |
+| **Discussion** | [Discussion n° 35 : garder les réglages DNS de Cannux avec NetworkManager](https://github.com/orgs/cannux/discussions/35) |
 
 ## Contexte
 
