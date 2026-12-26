@@ -10,6 +10,7 @@ The marks are not registered. This policy describes how the Cannux project asks 
 
 - The name **Cannux**
 - **Tuque**, the Cannux mascot, and the Cannux logos in [`cannux-artwork`](https://github.com/cannux/cannux-artwork)
+- The **Cannux maple leaf**, as drawn in the Cannux artwork and ASCII logos
 
 ## Allowed without asking
 
@@ -29,6 +30,10 @@ The marks are not registered. This policy describes how the Cannux project asks 
 ## Tuque and the artwork licence
 
 The artwork is licensed under [CC BY-SA 4.0](https://github.com/cannux/cannux-artwork/blob/main/LICENCE), so you may reuse and adapt it under that licence. This policy adds one thing: you may not use Tuque or the logos in a way that suggests your work is official Cannux, or is endorsed by the project. Tuque is based on Tux, the Linux penguin, drawn by Larry Ewing (lewing@isc.tamu.edu) with The GIMP, who are credited wherever Tuque appears.
+
+## The maple leaf
+
+The maple leaf in the Cannux artwork, on Tuque's tuque and in the ASCII logos, is the project's own drawing. It is deliberately not the 11-point maple leaf of the National Flag of Canada: the flag and its leaf are symbols of Canada protected by Canadian law, and Cannux doesn't use them in its artwork. If you adapt the Cannux artwork, please don't replace the Cannux leaf with the flag's, or otherwise make your work look like it comes from or is approved by the Government of Canada.
 
 ## Debian and other marks
 
@@ -54,6 +59,7 @@ Les marques ne sont pas enregistrées. La présente politique décrit la façon 
 
 - Le nom **Cannux**
 - **Tuque**, la mascotte de Cannux, et les logos de Cannux dans [`cannux-artwork`](https://github.com/cannux/cannux-artwork)
+- La **feuille d'érable de Cannux**, telle qu'elle est dessinée dans les illustrations et les logos ASCII de Cannux
 
 ## Permis sans autorisation
 
@@ -73,6 +79,10 @@ Les marques ne sont pas enregistrées. La présente politique décrit la façon 
 ## Tuque et la licence des illustrations
 
 Les illustrations sont sous licence [CC BY-SA 4.0](https://github.com/cannux/cannux-artwork/blob/main/LICENCE) : vous pouvez donc les réutiliser et les adapter selon cette licence. La présente politique ajoute une seule chose : vous ne pouvez pas utiliser Tuque ou les logos d'une façon qui laisse croire que votre travail est un produit officiel de Cannux, ou qu'il est appuyé par le projet. Tuque s'inspire de Tux, le manchot de Linux, dessiné par Larry Ewing (lewing@isc.tamu.edu) avec The GIMP, qui sont mentionnés partout où Tuque apparaît.
+
+## La feuille d'érable
+
+La feuille d'érable des illustrations de Cannux, sur la tuque de Tuque et dans les logos ASCII, est un dessin propre au projet. Ce n'est délibérément pas la feuille d'érable à 11 pointes du drapeau national du Canada : le drapeau et sa feuille sont des symboles du Canada protégés par la loi canadienne, et Cannux ne les utilise pas dans ses illustrations. Si vous adaptez les illustrations de Cannux, ne remplacez pas la feuille de Cannux par celle du drapeau, et ne donnez pas autrement l'impression que votre travail provient du gouvernement du Canada ou qu'il est approuvé par celui-ci.
 
 ## Debian et autres marques
 
