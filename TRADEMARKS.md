@@ -28,11 +28,13 @@ The marks are not registered. This policy describes how the Cannux project asks 
 
 ## Tuque and the artwork licence
 
-The artwork is licensed under [CC BY-SA 4.0](https://github.com/cannux/cannux-artwork/blob/main/LICENCE), so you may reuse and adapt it under that licence. This policy adds one thing: you may not use Tuque or the logos in a way that suggests your work is official Cannux, or is endorsed by the project. Tuque is based on Tux, the Linux penguin, by Larry Ewing.
+The artwork is licensed under [CC BY-SA 4.0](https://github.com/cannux/cannux-artwork/blob/main/LICENCE), so you may reuse and adapt it under that licence. This policy adds one thing: you may not use Tuque or the logos in a way that suggests your work is official Cannux, or is endorsed by the project. Tuque is based on Tux, the Linux penguin, drawn by Larry Ewing (lewing@isc.tamu.edu) with The GIMP, who are credited wherever Tuque appears.
 
 ## Debian and other marks
 
-Cannux is based on Debian. Debian is a registered trademark owned by Software in the Public Interest, Inc. Cannux describes itself as "based on Debian" and does not use the Debian logo, as [Debian's trademark policy](https://www.debian.org/trademark) asks. Linux is a registered trademark of Linus Torvalds.
+Cannux is based on Debian. *Debian* is a registered trademark owned by Software in the Public Interest, Inc. **Cannux is not affiliated with Debian:** it is not part of, produced by or endorsed by the Debian project. As [Debian's trademark policy](https://www.debian.org/trademark) asks, Cannux uses the name *Debian* only to state facts, such as "based on Debian", never in its own name, its package names, its logos or its domain names; it does not use the Debian logos; and its website says it is not affiliated with Debian. Debian's own files that Cannux keeps unchanged still carry Debian's name, as they should.
+
+*Linux* is a registered trademark of Linus Torvalds. Cannux uses the word to say what it is, a Linux distribution.
 
 Cannux is a community project. It is not affiliated with or endorsed by the Government of Canada or any other government.
 
@@ -70,11 +72,13 @@ Les marques ne sont pas enregistrées. La présente politique décrit la façon 
 
 ## Tuque et la licence des illustrations
 
-Les illustrations sont sous licence [CC BY-SA 4.0](https://github.com/cannux/cannux-artwork/blob/main/LICENCE) : vous pouvez donc les réutiliser et les adapter selon cette licence. La présente politique ajoute une seule chose : vous ne pouvez pas utiliser Tuque ou les logos d'une façon qui laisse croire que votre travail est un produit officiel de Cannux, ou qu'il est appuyé par le projet. Tuque s'inspire de Tux, le manchot de Linux, créé par Larry Ewing.
+Les illustrations sont sous licence [CC BY-SA 4.0](https://github.com/cannux/cannux-artwork/blob/main/LICENCE) : vous pouvez donc les réutiliser et les adapter selon cette licence. La présente politique ajoute une seule chose : vous ne pouvez pas utiliser Tuque ou les logos d'une façon qui laisse croire que votre travail est un produit officiel de Cannux, ou qu'il est appuyé par le projet. Tuque s'inspire de Tux, le manchot de Linux, dessiné par Larry Ewing (lewing@isc.tamu.edu) avec The GIMP, qui sont mentionnés partout où Tuque apparaît.
 
 ## Debian et autres marques
 
-Cannux est basé sur Debian. Debian est une marque déposée appartenant à Software in the Public Interest, Inc. Cannux se décrit comme « basé sur Debian » et n'utilise pas le logo de Debian, comme le demande la [politique de Debian sur les marques](https://www.debian.org/trademark). Linux est une marque déposée de Linus Torvalds.
+Cannux est basé sur Debian. *Debian* est une marque déposée appartenant à Software in the Public Interest, Inc. **Cannux n'est pas affilié à Debian :** il ne fait pas partie du projet Debian, n'est pas produit par celui-ci et n'est pas approuvé par lui. Comme le demande la [politique de Debian sur les marques](https://www.debian.org/trademark), Cannux n'utilise le nom *Debian* que pour énoncer des faits, comme « basé sur Debian », jamais dans son propre nom, le nom de ses paquets, ses logos ou ses noms de domaine; il n'utilise pas les logos de Debian; et son site Web indique qu'il n'est pas affilié à Debian. Les fichiers de Debian que Cannux conserve tels quels portent toujours le nom de Debian, comme il se doit.
+
+*Linux* est une marque déposée de Linus Torvalds. Cannux utilise ce mot pour dire ce qu'il est : une distribution Linux.
 
 Cannux est un projet communautaire. Il n'est ni affilié au gouvernement du Canada ou à un autre gouvernement, ni appuyé par eux.
 
