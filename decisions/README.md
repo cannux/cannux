@@ -10,6 +10,7 @@ Important project decisions are recorded here, after public discussion, so that 
 | [0003](0003-release-codenames.md) | Release codenames | Proposed | 2026-12-19 |
 | [0004](0004-default-network-settings.md) | Default time, DNS and live session settings | Proposed | 2026-12-20 |
 | [0005](0005-baseline-system-defaults.md) | Default languages, automatic updates and firewall | Proposed | 2026-12-22 |
+| [0006](0006-dns-with-networkmanager.md) | Keeping Cannux's DNS settings with NetworkManager | Proposed | 2026-12-26 |
 
 ## Adding a decision
 
@@ -32,6 +33,7 @@ Les décisions importantes du projet sont consignées ici, après une discussion
 | [0003](0003-release-codenames.md#0003-noms-de-code-des-versions) | Noms de code des versions | Proposée | 2026-12-19 |
 | [0004](0004-default-network-settings.md#0004-réglages-par-défaut-heure-dns-et-session-live) | Réglages par défaut : heure, DNS et session live | Proposée | 2026-12-20 |
 | [0005](0005-baseline-system-defaults.md#0005-langues-mises-à-jour-automatiques-et-pare-feu-par-défaut) | Langues, mises à jour automatiques et pare-feu par défaut | Proposée | 2026-12-22 |
+| [0006](0006-dns-with-networkmanager.md#0006-garder-les-réglages-dns-de-cannux-avec-networkmanager) | Garder les réglages DNS de Cannux avec NetworkManager | Proposée | 2026-12-26 |
 
 ## Ajouter une décision
 
