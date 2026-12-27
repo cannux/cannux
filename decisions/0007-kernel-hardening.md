@@ -7,7 +7,7 @@
 | **Status** | Proposed |
 | **Date** | 2026-12-27 |
 | **Deciders** | Cannux maintainers |
-| **Discussion** | To be opened |
+| **Discussion** | [Discussion #36: kernel hardening defaults](https://github.com/orgs/cannux/discussions/36) |
 
 ## Context
 
@@ -65,7 +65,7 @@ Each setting can be changed in `/etc/sysctl.d/`, and an empty `/etc/sysctl.d/60-
 | **Statut** | Proposée |
 | **Date** | 2026-12-27 |
 | **Décideurs** | Responsables de Cannux |
-| **Discussion** | À venir |
+| **Discussion** | [Discussion n° 36 : durcissement du noyau par défaut](https://github.com/orgs/cannux/discussions/36) |
 
 ## Contexte
 
