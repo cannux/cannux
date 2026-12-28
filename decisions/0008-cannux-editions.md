@@ -7,7 +7,7 @@
 | **Status** | Proposed |
 | **Date** | 2026-12-28 |
 | **Deciders** | Cannux maintainers |
-| **Discussion** | To be opened |
+| **Discussion** | [Discussion #37: Cannux editions](https://github.com/orgs/cannux/discussions/37) |
 
 ## Context
 
@@ -51,7 +51,7 @@ How packages are organised is hard to change once systems are installed: moving 
 | **Statut** | Proposée |
 | **Date** | 2026-12-28 |
 | **Décideurs** | Responsables de Cannux |
-| **Discussion** | À venir |
+| **Discussion** | [Discussion n° 37 : les éditions de Cannux](https://github.com/orgs/cannux/discussions/37) |
 
 ## Contexte
 

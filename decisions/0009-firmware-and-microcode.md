@@ -7,7 +7,7 @@
 | **Status** | Proposed |
 | **Date** | 2026-12-28 |
 | **Deciders** | Cannux maintainers |
-| **Discussion** | To be opened |
+| **Discussion** | [Discussion #38: firmware and CPU microcode](https://github.com/orgs/cannux/discussions/38) |
 
 ## Context
 
@@ -50,7 +50,7 @@ Debian distributes these files in a separate archive area, `non-free-firmware`. 
 | **Statut** | Proposée |
 | **Date** | 2026-12-28 |
 | **Décideurs** | Responsables de Cannux |
-| **Discussion** | À venir |
+| **Discussion** | [Discussion n° 38 : micrologiciels et microcode des processeurs](https://github.com/orgs/cannux/discussions/38) |
 
 ## Contexte
 
