@@ -12,6 +12,8 @@ Important project decisions are recorded here, after public discussion, so that 
 | [0005](0005-baseline-system-defaults.md) | Default languages, automatic updates and firewall | Proposed | 2026-12-22 |
 | [0006](0006-dns-with-networkmanager.md) | Keeping Cannux's DNS settings with NetworkManager | Proposed | 2026-12-26 |
 | [0007](0007-kernel-hardening.md) | Kernel hardening defaults | Proposed | 2026-12-27 |
+| [0008](0008-cannux-editions.md) | Cannux editions | Proposed | 2026-12-28 |
+| [0009](0009-firmware-and-microcode.md) | Firmware and CPU microcode | Proposed | 2026-12-28 |
 
 ## Adding a decision
 
@@ -36,6 +38,8 @@ Les décisions importantes du projet sont consignées ici, après une discussion
 | [0005](0005-baseline-system-defaults.md#0005-langues-mises-à-jour-automatiques-et-pare-feu-par-défaut) | Langues, mises à jour automatiques et pare-feu par défaut | Proposée | 2026-12-22 |
 | [0006](0006-dns-with-networkmanager.md#0006-garder-les-réglages-dns-de-cannux-avec-networkmanager) | Garder les réglages DNS de Cannux avec NetworkManager | Proposée | 2026-12-26 |
 | [0007](0007-kernel-hardening.md#0007-durcissement-du-noyau-par-défaut) | Durcissement du noyau par défaut | Proposée | 2026-12-27 |
+| [0008](0008-cannux-editions.md#0008-les-éditions-de-cannux) | Les éditions de Cannux | Proposée | 2026-12-28 |
+| [0009](0009-firmware-and-microcode.md#0009-micrologiciels-et-microcode-des-processeurs) | Micrologiciels et microcode des processeurs | Proposée | 2026-12-28 |
 
 ## Ajouter une décision
 
