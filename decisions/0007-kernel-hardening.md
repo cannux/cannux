@@ -33,7 +33,7 @@ Cannux aims to be secure by default. The Linux kernel has settings, called sysct
 4. **`dev.tty.ldisc_autoload = 0`:** rarely used terminal line disciplines are no longer loaded on request. Several kernel vulnerabilities were in their drivers.
 5. **`fs.protected_fifos = 2`:** programs can't be tricked into writing to a pipe another user created in a shared folder, including folders writable by a group.
 6. **ICMP redirects ignored and never sent,** for IPv4 and IPv6, on every network interface.
-7. **AppArmor with its profiles loaded:** `cannux-minimal` depends on `apparmor`, which loads AppArmor's profiles at every start, so the programs they cover are confined to what each profile allows. Other packages add their own profiles as they're installed.
+7. **AppArmor with its profiles loaded:** `cannux-minimal` depends on `apparmor`, which loads AppArmor's profiles at every start, so the programs they cover are confined to what each profile allows. Other packages add their own profiles as they're installed. AppArmor deliberately doesn't start in live sessions, because its rules match file paths, which don't match reliably in a live system's overlay; installed systems load it at every start.
 
 Cannux relies on Debian, systemd and the kernel for these others, and the image's boot test checks them so a change upstream is noticed: `kernel.dmesg_restrict = 1`, `kernel.unprivileged_bpf_disabled = 2`, `kernel.perf_event_paranoid = 3`, `fs.suid_dumpable = 0`, `fs.protected_regular = 2`, `fs.protected_symlinks = 1`, `fs.protected_hardlinks = 1`, source routing off, and TCP SYN cookies on. Cannux also relies on Debian's signed boot chain for Secure Boot (shim, GRUB and the kernel, used as they are): the image build fails if they're missing, and CI boots every image with Secure Boot enforced, checking that the kernel locks itself down as it should.
 
@@ -43,7 +43,7 @@ Each setting can be changed in `/etc/sysctl.d/`, and an empty `/etc/sysctl.d/60-
 
 - **They are widely recommended.** Each is recommended by the Kernel Self-Protection Project, and other distributions use them. Ubuntu, for example, uses the same `ptrace_scope` setting.
 - **They don't get in the way.** Ordinary desktop use is unaffected. The one visible change is for developers: attaching a debugger to an already running program needs `sudo`, or one line in `/etc/sysctl.d/`, which the `cannux-defaults` README shows.
-- **They're checked.** CI checks that every setting exists in the kernel, and the boot test checks that every value is in effect in the image, and that AppArmor has profiles enforcing.
+- **They're checked.** CI checks that every setting exists in the kernel, and the boot test checks that every value is in effect in the image, and that AppArmor's profiles compile (and, on installed systems, are enforcing).
 
 ## Alternatives considered
 
@@ -93,7 +93,7 @@ Cannux vise à être sécurisé par défaut. Le noyau Linux a des réglages, app
 4. **`dev.tty.ldisc_autoload = 0` :** les disciplines de ligne de terminal rarement utilisées ne sont plus chargées sur demande. Plusieurs vulnérabilités du noyau se trouvaient dans leurs pilotes.
 5. **`fs.protected_fifos = 2` :** on ne peut pas amener un programme à écrire dans un tube créé par un autre utilisateur dans un dossier partagé, y compris les dossiers accessibles en écriture à un groupe.
 6. **Les redirections ICMP sont ignorées et jamais envoyées,** en IPv4 et en IPv6, sur toutes les interfaces réseau.
-7. **AppArmor avec ses profils chargés :** `cannux-minimal` dépend d'`apparmor`, qui charge les profils d'AppArmor à chaque démarrage, si bien que les programmes qu'ils couvrent sont confinés à ce que chaque profil permet. D'autres paquets ajoutent leurs propres profils à leur installation.
+7. **AppArmor avec ses profils chargés :** `cannux-minimal` dépend d'`apparmor`, qui charge les profils d'AppArmor à chaque démarrage, si bien que les programmes qu'ils couvrent sont confinés à ce que chaque profil permet. D'autres paquets ajoutent leurs propres profils à leur installation. AppArmor ne démarre délibérément pas dans les sessions live, parce que ses règles reposent sur les chemins des fichiers, qui ne correspondent pas de façon fiable dans la superposition (*overlay*) d'un système live; les systèmes installés le chargent à chaque démarrage.
 
 Cannux compte sur Debian, systemd et le noyau pour les réglages suivants, et le test de démarrage de l'image les vérifie pour qu'un changement en amont soit remarqué : `kernel.dmesg_restrict = 1`, `kernel.unprivileged_bpf_disabled = 2`, `kernel.perf_event_paranoid = 3`, `fs.suid_dumpable = 0`, `fs.protected_regular = 2`, `fs.protected_symlinks = 1`, `fs.protected_hardlinks = 1`, le routage par la source désactivé et les témoins SYN TCP activés. Cannux compte aussi sur la chaîne de démarrage signée de Debian pour le démarrage sécurisé (Secure Boot : shim, GRUB et le noyau, utilisés tels quels) : la construction de l'image échoue s'ils manquent, et l'intégration continue démarre chaque image avec le démarrage sécurisé imposé, en vérifiant que le noyau se verrouille comme il le doit.
 
@@ -103,7 +103,7 @@ Chaque réglage peut être modifié dans `/etc/sysctl.d/`, et un fichier `/etc/s
 
 - **Ils sont largement recommandés.** Chacun est recommandé par le Kernel Self-Protection Project, et d'autres distributions les utilisent. Ubuntu, par exemple, utilise le même réglage `ptrace_scope`.
 - **Ils ne nuisent pas à l'utilisation.** L'utilisation ordinaire d'un bureau n'est pas touchée. Le seul changement visible concerne les développeurs : s'attacher avec un débogueur à un programme déjà lancé demande `sudo`, ou une ligne dans `/etc/sysctl.d/`, comme le montre le README de `cannux-defaults`.
-- **Ils sont vérifiés.** L'intégration continue vérifie que chaque réglage existe dans le noyau, et le test de démarrage vérifie que chaque valeur est en vigueur dans l'image, et que des profils AppArmor sont appliqués.
+- **Ils sont vérifiés.** L'intégration continue vérifie que chaque réglage existe dans le noyau, et le test de démarrage vérifie que chaque valeur est en vigueur dans l'image, et que les profils AppArmor se compilent (et, sur les systèmes installés, sont appliqués).
 
 ## Options envisagées
 
