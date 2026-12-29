@@ -15,6 +15,7 @@ Important project decisions are recorded here, after public discussion, so that 
 | [0007](0007-kernel-hardening.md) | Kernel hardening defaults | Proposed | 2026-12-27 |
 | [0008](0008-cannux-editions.md) | Cannux editions | Proposed | 2026-12-28 |
 | [0009](0009-firmware-and-microcode.md) | Firmware and CPU microcode | Proposed | 2026-12-28 |
+| [0010](0010-outside-services.md) | Outside services and browser defaults | Proposed | 2026-12-29 |
 
 ## Adding a decision
 
@@ -42,6 +43,7 @@ Les décisions importantes du projet sont consignées ici, après une discussion
 | [0007](0007-kernel-hardening.md#0007-durcissement-du-noyau-par-défaut) | Durcissement du noyau par défaut | Proposée | 2026-12-27 |
 | [0008](0008-cannux-editions.md#0008-les-éditions-de-cannux) | Les éditions de Cannux | Proposée | 2026-12-28 |
 | [0009](0009-firmware-and-microcode.md#0009-micrologiciels-et-microcode-des-processeurs) | Micrologiciels et microcode des processeurs | Proposée | 2026-12-28 |
+| [0010](0010-outside-services.md#0010-services-externes-et-réglages-des-navigateurs) | Services externes et réglages des navigateurs | Proposée | 2026-12-29 |
 
 ## Ajouter une décision
 
