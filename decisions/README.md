@@ -7,6 +7,7 @@ Important project decisions are recorded here, after public discussion, so that 
 | # | Decision | Status | Date |
 | --- | --- | --- | --- |
 | [0001](0001-foundation-debian.md) | Debian as the foundation for Cannux | Accepted | 2026-12-11 |
+| [0002](0002-default-desktop.md) | The default desktop | Proposed | 2026-12-29 |
 | [0003](0003-release-codenames.md) | Release codenames | Proposed | 2026-12-19 |
 | [0004](0004-default-network-settings.md) | Default time, DNS and live session settings | Proposed | 2026-12-20 |
 | [0005](0005-baseline-system-defaults.md) | Default languages, automatic updates and firewall | Proposed | 2026-12-22 |
@@ -33,6 +34,7 @@ Les décisions importantes du projet sont consignées ici, après une discussion
 | N° | Décision | Statut | Date |
 | --- | --- | --- | --- |
 | [0001](0001-foundation-debian.md#0001-debian-comme-fondation-de-cannux) | Debian comme fondation de Cannux | Acceptée | 2026-12-11 |
+| [0002](0002-default-desktop.md#0002-le-bureau-par-défaut) | Le bureau par défaut | Proposée | 2026-12-29 |
 | [0003](0003-release-codenames.md#0003-noms-de-code-des-versions) | Noms de code des versions | Proposée | 2026-12-19 |
 | [0004](0004-default-network-settings.md#0004-réglages-par-défaut-heure-dns-et-session-live) | Réglages par défaut : heure, DNS et session live | Proposée | 2026-12-20 |
 | [0005](0005-baseline-system-defaults.md#0005-langues-mises-à-jour-automatiques-et-pare-feu-par-défaut) | Langues, mises à jour automatiques et pare-feu par défaut | Proposée | 2026-12-22 |
