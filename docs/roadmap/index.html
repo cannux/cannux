@@ -83,6 +83,16 @@
                         <p><a href="https://github.com/cannux/cannux-live">cannux-live</a></p>
                     </article>
                     <article>
+                        <h3>A desktop edition</h3>
+                        <p>GNOME with a familiar taskbar, Firefox and Chromium set for privacy, printing, Bluetooth, firmware for common hardware, and Tuque's boot screen.</p>
+                        <p><a href="https://github.com/cannux/cannux/blob/main/decisions/0002-default-desktop.md">Decision 0002</a></p>
+                    </article>
+                    <article>
+                        <h3>An installer</h3>
+                        <p>"Install Cannux", in the desktop edition's boot menu and on its taskbar, with disk encryption on by default. It's being tested on virtual machines.</p>
+                        <p><a href="https://github.com/cannux/cannux-installer">cannux-installer</a></p>
+                    </article>
+                    <article>
                         <h3>An audit ledger</h3>
                         <p>Each code review is recorded by the file's exact content and signed by its reviewer, so a review never silently covers code that has since changed. The tools and checks are ready for the first reviews.</p>
                         <p><a href="/audit/">Audit status</a></p>
@@ -106,15 +116,15 @@
                         <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Cannux identity and defaults</strong>Cannux 0.1 (juniper), Canadian time and DNS.</div><span class="state">Done</span></li>
                         <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Reproducible, tested images</strong>Built and boot-tested on every change; reproducibility checked every week.</div><span class="state">Done</span></li>
                         <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Audit tooling</strong>Ledger format, signing tool, automatic verification and status page.</div><span class="state">Done</span></li>
-                        <li class="now"><span class="mark" aria-hidden="true">●</span><div><strong>Default desktop</strong>GNOME, with a familiar taskbar, is proposed (decision 0002).</div><span class="state">In progress</span></li>
-                        <li class="now"><span class="mark" aria-hidden="true">●</span><div><strong>Installer</strong>Calamares, with Cannux branding, to install on real machines. Groundwork ready: settings, branding and tests. It joins the images once the desktop is chosen.</div><span class="state">Started</span></li>
-                        <li><span class="mark" aria-hidden="true">○</span><div><strong>Artwork</strong>Final wallpapers and boot themes featuring Tuque.</div><span class="state">Next</span></li>
+                        <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Default desktop</strong>GNOME, with a familiar taskbar, in the desktop edition (decision 0002).</div><span class="state">Done</span></li>
+                        <li class="now"><span class="mark" aria-hidden="true">●</span><div><strong>Installer</strong>Calamares, with Cannux branding, to install on real machines. In the desktop test image, with disk encryption on by default (decision 0011); being tested on virtual machines.</div><span class="state">In progress</span></li>
+                        <li class="now"><span class="mark" aria-hidden="true">●</span><div><strong>Artwork</strong>Tuque's boot screen, the wallpaper and the login screen are in place; the installer's slides are still to draw.</div><span class="state">In progress</span></li>
                         <li><span class="mark" aria-hidden="true">○</span><div><strong>First reviews</strong>Starting with the trust root: compiler, core libraries, kernel and bootloader.</div><span class="state">Next</span></li>
                         <li><span class="mark" aria-hidden="true">○</span><div><strong>Canadian infrastructure</strong>A source mirror and package archive hosted in Canada.</div><span class="state">Later</span></li>
                         <li><span class="mark" aria-hidden="true">○</span><div><strong>Release signing</strong>Signing keys held on hardware security keys, never on hosted build machines.</div><span class="state">Later</span></li>
                         <li><span class="mark" aria-hidden="true">○</span><div><strong>Cannux 0.1 Tech Preview</strong>A signed release: installer image, SBOM and checksums.</div><span class="state">Goal</span></li>
                     </ol>
-                    <p>Test images are built on every change, but they are unsigned and have no installer, so they aren't offered for download. The first download will be the signed 0.1 release.</p>
+                    <p>Test images are built on every change, but they aren't signed yet, so they aren't offered for download. The first download will be the signed 0.1 release.</p>
                     <p>After 0.1, previews continue toward a stable 1.0: reviewing more of the system, tier by tier, and moving the project's infrastructure to Canadian hosting.</p>
                 </div>
             </div>
@@ -129,8 +139,11 @@
                         <li><strong>Time:</strong> the clock is set from Canada's official time, kept by the National Research Council (<code>time.nrc.ca</code> and <code>time.chu.nrc.ca</code>), with Debian's worldwide time servers as a fallback.</li>
                         <li><strong>DNS:</strong> website names are looked up through <a href="https://www.cira.ca/en/canadian-shield/configure/">CIRA Canadian Shield</a>, run by the not-for-profit behind the <code>.ca</code> registry, at its Protected level, which blocks known malware and phishing sites. Lookups are encrypted where the network allows. Your network's own DNS still answers its local names.</li>
                         <li><strong>Fallback:</strong> if a network blocks Canadian Shield, as some hotel and workplace networks do, Cannux switches to the network's DNS until Shield can be reached again.</li>
-                        <li><strong>Software:</strong> for now, packages come from Debian's servers. A Cannux mirror hosted in Canada is on the roadmap.</li>
+                        <li><strong>Software:</strong> for now, packages come from Debian's servers. Cannux plans to download them from Debian's mirrors in Canada, and later from its own archive hosted in Canada.</li>
+                        <li><strong>Browsers</strong> (desktop edition): Firefox and Chromium send no usage data, search with Qwant, and show no sponsored content. Firefox's encrypted DNS also goes to Canadian Shield.</li>
+                        <li><strong>Wi-Fi sign-in pages</strong> (desktop edition): to open hotel and airport sign-in pages by themselves, the system checks its connection against Debian's server, until Cannux runs its own.</li>
                     </ul>
+                    <p>The complete list, with who runs each service and where, is in <a href="https://github.com/cannux/cannux/blob/main/decisions/0010-outside-services.md">decision 0010</a>.</p>
                     <p>Each of these can be changed or turned off; the <a href="https://github.com/cannux/cannux-defaults#default-settings">cannux-defaults guide</a> explains how. The reasons are set out in <a href="https://github.com/cannux/cannux/blob/main/decisions/0004-default-network-settings.md">decision 0004</a>.</p>
                     <p>Cannux is an independent community project, not affiliated with any government or company. It uses public services such as NRC's time servers and CIRA's DNS the same way anyone can.</p>
                 </div>

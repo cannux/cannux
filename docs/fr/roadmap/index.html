@@ -83,6 +83,16 @@
                         <p><a href="https://github.com/cannux/cannux-live">cannux-live</a></p>
                     </article>
                     <article>
+                        <h3>Une édition de bureau</h3>
+                        <p>GNOME avec une barre des tâches familière, Firefox et Chromium réglés pour la confidentialité, l’impression, le Bluetooth, les micrologiciels du matériel courant et l’écran de démarrage de Tuque.</p>
+                        <p><a href="https://github.com/cannux/cannux/blob/main/decisions/0002-default-desktop.md#0002-le-bureau-par-défaut">Décision 0002</a></p>
+                    </article>
+                    <article>
+                        <h3>Un installateur</h3>
+                        <p>« Installer Cannux », dans le menu de démarrage et la barre des tâches de l’édition de bureau, avec le chiffrement du disque activé par défaut. Il est testé sur des machines virtuelles.</p>
+                        <p><a href="https://github.com/cannux/cannux-installer">cannux-installer</a></p>
+                    </article>
+                    <article>
                         <h3>Un registre d’audit</h3>
                         <p>Chaque examen de code est consigné selon le contenu exact du fichier et signé par son examinateur, pour qu’un examen ne couvre jamais en douce du code modifié depuis. Les outils et vérifications sont prêts pour les premiers examens.</p>
                         <p><a href="/fr/audit/">État de l’audit</a></p>
@@ -106,15 +116,15 @@
                         <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Identité et réglages de Cannux</strong>Cannux 0.1 (juniper), heure et DNS canadiens.</div><span class="state">Fait</span></li>
                         <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Images reproductibles et testées</strong>Compilées et testées au démarrage à chaque changement; reproductibilité vérifiée chaque semaine.</div><span class="state">Fait</span></li>
                         <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Outils d’audit</strong>Format du registre, outil de signature, vérification automatique et page d’état.</div><span class="state">Fait</span></li>
-                        <li class="now"><span class="mark" aria-hidden="true">●</span><div><strong>Bureau par défaut</strong>GNOME, avec une barre des tâches familière, est proposé (décision 0002).</div><span class="state">En cours</span></li>
-                        <li class="now"><span class="mark" aria-hidden="true">●</span><div><strong>Installateur</strong>Calamares, aux couleurs de Cannux, pour l’installer sur de vrais ordinateurs. Les bases sont prêtes : réglages, image de marque et tests. Il rejoindra les images une fois le bureau choisi.</div><span class="state">Commencé</span></li>
-                        <li><span class="mark" aria-hidden="true">○</span><div><strong>Illustrations</strong>Fonds d’écran et thèmes de démarrage définitifs, avec Tuque.</div><span class="state">Prochaine</span></li>
+                        <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Bureau par défaut</strong>GNOME, avec une barre des tâches familière, dans l’édition de bureau (décision 0002).</div><span class="state">Fait</span></li>
+                        <li class="now"><span class="mark" aria-hidden="true">●</span><div><strong>Installateur</strong>Calamares, aux couleurs de Cannux, pour l’installer sur de vrais ordinateurs. Il fait partie de l’image de test de bureau, avec le chiffrement du disque activé par défaut (décision 0011), et il est testé sur des machines virtuelles.</div><span class="state">En cours</span></li>
+                        <li class="now"><span class="mark" aria-hidden="true">●</span><div><strong>Illustrations</strong>L’écran de démarrage de Tuque, le fond d’écran et l’écran de connexion sont en place; il reste à dessiner les diapositives de l’installateur.</div><span class="state">En cours</span></li>
                         <li><span class="mark" aria-hidden="true">○</span><div><strong>Premiers examens</strong>En commençant par la base de confiance&nbsp;: compilateur, bibliothèques de base, noyau et chargeur d’amorçage.</div><span class="state">Prochaine</span></li>
                         <li><span class="mark" aria-hidden="true">○</span><div><strong>Infrastructure canadienne</strong>Un miroir des sources et une archive de paquets hébergés au Canada.</div><span class="state">Plus tard</span></li>
                         <li><span class="mark" aria-hidden="true">○</span><div><strong>Signature des versions</strong>Clés de signature conservées sur des clés de sécurité matérielles, jamais sur des serveurs de compilation hébergés.</div><span class="state">Plus tard</span></li>
                         <li><span class="mark" aria-hidden="true">○</span><div><strong>Aperçu technique Cannux 0.1</strong>Une version signée&nbsp;: image d’installation, nomenclature logicielle et sommes de contrôle.</div><span class="state">Objectif</span></li>
                     </ol>
-                    <p>Des images de test sont produites à chaque changement, mais elles ne sont pas signées et n’ont pas d’installateur; elles ne sont donc pas offertes en téléchargement. Le premier téléchargement sera la version 0.1 signée.</p>
+                    <p>Des images de test sont produites à chaque changement, mais elles ne sont pas encore signées; elles ne sont donc pas offertes en téléchargement. Le premier téléchargement sera la version 0.1 signée.</p>
                     <p>Après 0.1, les aperçus se poursuivent jusqu’à une version stable 1.0&nbsp;: examen d’une plus grande partie du système, palier par palier, et passage de l’infrastructure du projet à un hébergement canadien.</p>
                 </div>
             </div>
@@ -129,8 +139,11 @@
                         <li><strong>Heure&nbsp;:</strong> l’horloge est réglée sur l’heure officielle du Canada, tenue par le Conseil national de recherches (<code>time.nrc.ca</code> et <code>time.chu.nrc.ca</code>), avec les serveurs de temps mondiaux de Debian en secours.</li>
                         <li><strong>DNS&nbsp;:</strong> les noms de sites sont résolus par le <a href="https://www.cira.ca/en/canadian-shield/configure/">Bouclier canadien de l’ACEI</a>, exploité par l’organisme sans but lucratif qui gère le registre <code>.ca</code>, au niveau Protégé, qui bloque les sites connus de logiciels malveillants et d’hameçonnage. Les requêtes sont chiffrées lorsque le réseau le permet. Le DNS de votre réseau répond toujours à ses noms locaux.</li>
                         <li><strong>Relais&nbsp;:</strong> si un réseau bloque le Bouclier canadien, comme le font certains réseaux d’hôtels et de milieux de travail, Cannux passe au DNS du réseau jusqu’à ce que le Bouclier soit de nouveau joignable.</li>
-                        <li><strong>Logiciels&nbsp;:</strong> pour l’instant, les paquets proviennent des serveurs de Debian. Un miroir de Cannux hébergé au Canada est prévu.</li>
+                        <li><strong>Logiciels&nbsp;:</strong> pour l’instant, les paquets proviennent des serveurs de Debian. Cannux prévoit de les télécharger depuis les miroirs de Debian au Canada, puis depuis sa propre archive hébergée au Canada.</li>
+                        <li><strong>Navigateurs</strong> (édition de bureau)&nbsp;: Firefox et Chromium n’envoient pas de données d’utilisation, cherchent avec Qwant et n’affichent pas de contenu commandité. Le DNS chiffré de Firefox passe lui aussi par le Bouclier canadien.</li>
+                        <li><strong>Pages de connexion Wi-Fi</strong> (édition de bureau)&nbsp;: pour ouvrir d’elles-mêmes les pages de connexion des hôtels et des aéroports, le système vérifie sa connexion auprès d’un serveur de Debian, jusqu’à ce que Cannux ait le sien.</li>
                     </ul>
+                    <p>La liste complète, avec qui exploite chaque service et où, se trouve dans la <a href="https://github.com/cannux/cannux/blob/main/decisions/0010-outside-services.md#0010-services-externes-et-réglages-des-navigateurs">décision 0010</a>.</p>
                     <p>Chacun de ces réglages peut être modifié ou désactivé; le <a href="https://github.com/cannux/cannux-defaults#paquets-et-réglages">guide de cannux-defaults</a> explique comment. Les raisons sont exposées dans la <a href="https://github.com/cannux/cannux/blob/main/decisions/0004-default-network-settings.md#0004-réglages-par-défaut-heure-dns-et-session-live">décision 0004</a>.</p>
                     <p>Cannux est un projet communautaire indépendant, sans lien avec aucun gouvernement ni aucune entreprise. Il utilise des services publics comme les serveurs de temps du CNRC et le DNS de l’ACEI, comme tout le monde peut le faire.</p>
                 </div>
