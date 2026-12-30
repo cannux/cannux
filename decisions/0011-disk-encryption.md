@@ -7,7 +7,7 @@
 | **Status** | Proposed |
 | **Date** | 2026-12-30 |
 | **Deciders** | Cannux maintainers |
-| **Discussion** | To be opened |
+| **Discussion** | [Discussion #44: disk encryption](https://github.com/orgs/cannux/discussions/44) |
 
 ## Context
 
@@ -56,7 +56,7 @@ The kernel and the initramfs in `/boot` are readable by anyone with the disk, an
 | **Statut** | Proposée |
 | **Date** | 2026-12-30 |
 | **Décideurs** | Responsables de Cannux |
-| **Discussion** | À ouvrir |
+| **Discussion** | [Discussion n° 44 : chiffrement du disque](https://github.com/orgs/cannux/discussions/44) |
 
 ## Contexte
 
