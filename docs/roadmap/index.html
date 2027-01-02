@@ -79,7 +79,7 @@
                     </article>
                     <article>
                         <h3>Reproducible test images</h3>
-                        <p>Every change builds a test image, boots it and checks it. Building the same source twice gives byte-for-byte identical images, and each comes with a software bill of materials (SBOM).</p>
+                        <p>Every change builds a test image, boots it and checks it, including with Secure Boot. The same source gives byte-for-byte identical images on different machines and setups, including your own, and each comes with a software bill of materials (SBOM).</p>
                         <p><a href="https://github.com/cannux/cannux-live">cannux-live</a></p>
                     </article>
                     <article>
@@ -89,7 +89,7 @@
                     </article>
                     <article>
                         <h3>An installer</h3>
-                        <p>"Install Cannux", in the desktop edition's boot menu and on its taskbar, with disk encryption on by default. It's being tested on virtual machines.</p>
+                        <p>"Install Cannux", in the desktop edition's boot menu and on its taskbar, with disk encryption on by default. It's being tested on virtual machines, including with Secure Boot.</p>
                         <p><a href="https://github.com/cannux/cannux-installer">cannux-installer</a></p>
                     </article>
                     <article>
@@ -114,11 +114,11 @@
                     <ol class="milestones">
                         <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Foundation chosen</strong>Debian 13, by community vote.</div><span class="state">Done</span></li>
                         <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Cannux identity and defaults</strong>Cannux 0.1 (juniper), Canadian time and DNS.</div><span class="state">Done</span></li>
-                        <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Reproducible, tested images</strong>Built and boot-tested on every change; reproducibility checked every week.</div><span class="state">Done</span></li>
+                        <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Reproducible, tested images</strong>Built and boot-tested on every change, including with Secure Boot; checked every week to be identical when built on different machines and setups.</div><span class="state">Done</span></li>
                         <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Audit tooling</strong>Ledger format, signing tool, automatic verification and status page.</div><span class="state">Done</span></li>
                         <li class="done"><span class="mark" aria-hidden="true">✓</span><div><strong>Default desktop</strong>GNOME, with a familiar taskbar, in the desktop edition (decision 0002).</div><span class="state">Done</span></li>
-                        <li class="now"><span class="mark" aria-hidden="true">●</span><div><strong>Installer</strong>Calamares, with Cannux branding, to install on real machines. In the desktop test image, with disk encryption on by default (decision 0011); being tested on virtual machines.</div><span class="state">In progress</span></li>
-                        <li class="now"><span class="mark" aria-hidden="true">●</span><div><strong>Artwork</strong>Tuque's boot screen, the wallpaper and the login screen are in place; the installer's slides are still to draw.</div><span class="state">In progress</span></li>
+                        <li class="now"><span class="mark" aria-hidden="true">●</span><div><strong>Installer</strong>Calamares, with Cannux branding, to install on real machines. In the desktop test image, with disk encryption on by default (decision 0011); being tested on virtual machines, including with Secure Boot.</div><span class="state">In progress</span></li>
+                        <li class="now"><span class="mark" aria-hidden="true">●</span><div><strong>Artwork</strong>Tuque's boot screen, the wallpaper and the login screen are in place, and Debian's leftover branding has been reviewed and hidden; the installer's artwork is still to draw.</div><span class="state">In progress</span></li>
                         <li><span class="mark" aria-hidden="true">○</span><div><strong>First reviews</strong>Starting with the trust root: compiler, core libraries, kernel and bootloader.</div><span class="state">Next</span></li>
                         <li><span class="mark" aria-hidden="true">○</span><div><strong>Canadian infrastructure</strong>A source mirror and package archive hosted in Canada.</div><span class="state">Later</span></li>
                         <li><span class="mark" aria-hidden="true">○</span><div><strong>Release signing</strong>Signing keys held on hardware security keys, never on hosted build machines.</div><span class="state">Later</span></li>
